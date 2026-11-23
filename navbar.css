@@ -17,7 +17,8 @@
 
 
 /* Main Navbar */
-.navbar {
+html body .page-layout .navbar,
+html body .navbar {
     position: fixed !important;
 
     top: 10px !important;
@@ -54,7 +55,8 @@
 
 
 /* Navbar Buttons */
-.navbar .nav-button {
+html body .page-layout .navbar .nav-button,
+html body .navbar .nav-button {
     flex: 1 1 auto !important;
 
     min-width: 0 !important;
@@ -75,6 +77,8 @@
     font-family: Arial, Helvetica, sans-serif !important;
     font-size: 13px !important;
     font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
 
     text-decoration: none !important;
     text-align: center !important;
@@ -87,7 +91,8 @@
 
 
 /* Hover Effect */
-.navbar .nav-button:hover {
+html body .page-layout .navbar .nav-button:hover,
+html body .navbar .nav-button:hover {
     background: #e0efff !important;
     color: #17446c !important;
     border-color: #2e7ac9 !important;
@@ -99,7 +104,8 @@
 
 
 /* Active Page Button — SAME DARK BLUE ON EVERY PAGE */
-.navbar .nav-button.active {
+html body .page-layout .navbar .nav-button.active,
+html body .navbar .nav-button.active {
     background: #17446c !important;
     color: #ffffff !important;
     border: 1.5px solid #17446c !important;
@@ -109,7 +115,8 @@
 
 
 /* Active Button Hover */
-.navbar .nav-button.active:hover {
+html body .page-layout .navbar .nav-button.active:hover,
+html body .navbar .nav-button.active:hover {
     background: #0f3252 !important;
     border-color: #0f3252 !important;
     color: #ffffff !important;
@@ -122,7 +129,8 @@
 
 @media (max-width: 1200px) {
 
-    .navbar {
+    html body .page-layout .navbar,
+    html body .navbar {
         left: 190px !important;
         right: 12px !important;
 
@@ -132,7 +140,8 @@
         flex-wrap: wrap !important;
     }
 
-    .navbar .nav-button {
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
         flex: 0 1 auto !important;
         padding: 8px 9px !important;
         font-size: 12px !important;
@@ -146,7 +155,8 @@
 
 @media (max-width: 800px) {
 
-    .navbar {
+    html body .page-layout .navbar,
+    html body .navbar {
         top: 10px !important;
         left: 150px !important;
         right: 10px !important;
@@ -158,7 +168,8 @@
         flex-wrap: wrap !important;
     }
 
-    .navbar .nav-button {
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
         padding: 7px 9px !important;
         font-size: 12px !important;
     }
@@ -171,7 +182,8 @@
 
 @media (max-width: 600px) {
 
-    .navbar {
+    html body .page-layout .navbar,
+    html body .navbar {
         position: relative !important;
 
         top: auto !important;
@@ -189,7 +201,8 @@
         border-radius: 12px !important;
     }
 
-    .navbar .nav-button {
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
         flex: 0 1 auto !important;
 
         padding: 7px 9px !important;
@@ -241,6 +254,7 @@ body {
     border-radius: 0 0 12px 0;
 }
 
+.site-header .brand-logo,
 .site-header .iitj-logo {
     width: 50px !important;
     height: 50px !important;
@@ -263,4 +277,153 @@ body {
     font-weight: 700;
 
     letter-spacing: 3px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    width: 100%;
+    max-width: none;
+    min-height: 400px;
+    background: linear-gradient(135deg, #3a4155, #657cda);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+    margin-top: 0;
+    clear: none;
+}
+
+.footer-content {
+    width: 900px;
+    max-width: 90%;
+    margin: 0;
+    background: transparent;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.footer-left {
+    padding: 0;
+}
+
+.footer-left h2 {
+    margin: 0 0 20px;
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+}
+
+.footer-left h2 span {
+    color: #00d9ff;
+}
+
+.footer-left p {
+    width: auto;
+    max-width: 400px;
+    margin: 0 0 20px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: white;
+}
+
+.git-link {
+    display: inline-block;
+    margin: 0 0 25px;
+    color: #00d9ff;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.git-link:hover {
+    color: white;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social {
+    width: 55px;
+    height: 55px;
+    border: 1px solid white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.3s ease;
+}
+
+.social:hover {
+    background: white;
+    color: #3a4155;
+    transform: translateY(-4px);
+}
+
+.footer-right h2 {
+    margin: 0 0 30px;
+    font-size: 34px;
+    font-weight: 700;
+    color: white;
+}
+
+.contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.contact span {
+    width: 30px;
+    font-size: 22px;
+    text-align: initial;
+}
+
+.contact p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .footer-content {
+        gap: 50px;
+    }
+}
+
+@media (max-width: 650px) {
+    .footer {
+        min-height: auto;
+        padding: 55px 20px;
+    }
+
+    .footer-content {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .footer-left h2 {
+        font-size: 36px;
+    }
+
+    .footer-right h2 {
+        font-size: 30px;
+    }
+
+    .social {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+    }
 }

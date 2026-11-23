@@ -124,6 +124,63 @@ nav a:hover {
     color: #102d43;
 }
 
+body.home-page .navbar {
+    position: absolute !important;
+    top: 20px !important;
+    left: auto !important;
+    right: 20px !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: normal !important;
+    flex-wrap: nowrap !important;
+    gap: 15px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 10 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.home-page .navbar .nav-button {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    display: inline !important;
+    padding: 6px 10px !important;
+    background: transparent !important;
+    color: white !important;
+    border: 1px solid white !important;
+    border-radius: 5px !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: normal !important;
+    letter-spacing: 2px !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    transition: 0.3s ease !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body.home-page .navbar .nav-button:hover {
+    background: white !important;
+    color: #102d43 !important;
+    border-color: white !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
 
 /* =========================================================
    HERO CONTENT
