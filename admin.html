@@ -248,6 +248,41 @@
             border-radius: 14px;
         }
 
+        .admin-card-top {
+
+            display: flex;
+
+            gap: 20px;
+
+            align-items: flex-start;
+
+            flex-wrap: wrap;
+        }
+
+        .admin-profile-photo {
+
+            width: 96px;
+
+            height: 96px;
+
+            border-radius: 12px;
+
+            object-fit: cover;
+
+            border: 1px solid #d5e2f5;
+
+            background: #e8eef7;
+
+            flex-shrink: 0;
+        }
+
+        .admin-card-details {
+
+            flex: 1;
+
+            min-width: 240px;
+        }
+
 
         .admin-profile-card h3 {
 
@@ -402,18 +437,27 @@
                 </h2>
 
                 <p>
-                    Review submitted profiles.
+                    Accept or reject submitted profiles before they appear on the People page.
                 </p>
 
             </div>
 
 
-            <button
-                id="logoutButton"
-                class="logout-button"
-            >
-                Logout
-            </button>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a
+                    href="index.html"
+                    style="color: #1769d1; text-decoration: none; font-weight: bold;"
+                >
+                    ← Back to People
+                </a>
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+            </div>
 
         </div>
 

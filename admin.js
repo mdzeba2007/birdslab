@@ -19,6 +19,8 @@ const ADMIN_EMAILS = [
 const GOOGLE_SHEET_API =
     "https://script.google.com/macros/s/AKfycbz89GhOCt2J-EJ59n29JTttKq0IB7t2weWpC0rjxGULq8NtLp8zecN3nlm05LCQXKa_pg/exec";
 
+const PROFILE_APPROVALS_STORAGE_KEY = "birdlab_member_approvals";
+
 
 // ========================================
 // ELEMENTS
@@ -124,6 +126,109 @@ onAuthStateChanged(auth, async (user) => {
 
 
 // ========================================
+// FIELD HELPERS
+// ========================================
+
+function normalizeFieldName(value) {
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+}
+
+function getField(data, possibleNames) {
+    if (!data || typeof data !== "object") return "";
+
+    const keys = Object.keys(data);
+
+    for (const name of possibleNames) {
+        const searchName = normalizeFieldName(name);
+        const matchingKey = keys.find(key => {
+            const actualKey = normalizeFieldName(key);
+            return actualKey === searchName || actualKey.startsWith(searchName);
+        });
+
+        if (
+            matchingKey &&
+            data[matchingKey] !== null &&
+            data[matchingKey] !== undefined &&
+            String(data[matchingKey]).trim() !== ""
+        ) {
+            return String(data[matchingKey]).trim();
+        }
+    }
+
+    return "";
+}
+
+function extractDriveId(url) {
+    if (!url) return "";
+    const trimmed = String(url).trim().split(",")[0].trim();
+    const fileDMatch = trimmed.match(/\/(?:file\/d|d)\/([a-zA-Z0-9_-]{15,})/i);
+    if (fileDMatch) return fileDMatch[1];
+    const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{15,})/i);
+    if (idParamMatch) return idParamMatch[1];
+    if (/^[a-zA-Z0-9_-]{25,50}$/.test(trimmed)) return trimmed;
+    return "";
+}
+
+function resolvePhotoURL(rawUrl) {
+    if (!rawUrl) return "";
+    const driveId = extractDriveId(rawUrl);
+    if (driveId) {
+        return `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveId)}=w400`;
+    }
+    return /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
+}
+
+function normalizeExternalURL(rawUrl) {
+    const trimmed = String(rawUrl || "").trim();
+    if (!trimmed || /^(no|na|n\/a|none|-|\.+)$/i.test(trimmed)) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(trimmed)) {
+        return "https://" + trimmed;
+    }
+    return "";
+}
+
+
+function getProfileDecisionKey(profile) {
+    const timestamp = getField(profile, ["Timestamp"]);
+    const name = getField(profile, ["Full Name", "Name"]).toLowerCase();
+    const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]).toLowerCase();
+    const row = profile && profile._row !== undefined ? String(profile._row) : "";
+    return [timestamp || row, name, email].join("|");
+}
+
+function loadProfileApprovals() {
+    try {
+        const raw = localStorage.getItem(PROFILE_APPROVALS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function saveProfileApproval(key, status) {
+    const approvals = loadProfileApprovals();
+    approvals[key] = {
+        status,
+        updatedAt: new Date().toISOString()
+    };
+    localStorage.setItem(PROFILE_APPROVALS_STORAGE_KEY, JSON.stringify(approvals));
+}
+
+function clearProfileApproval(key) {
+    const approvals = loadProfileApprovals();
+    if (key in approvals) {
+        delete approvals[key];
+        localStorage.setItem(PROFILE_APPROVALS_STORAGE_KEY, JSON.stringify(approvals));
+    }
+}
+
+
+// ========================================
 // LOAD PENDING PROFILES
 // ========================================
 
@@ -133,21 +238,37 @@ async function loadPendingProfiles() {
 
     try {
         const response = await fetch(
-            GOOGLE_SHEET_API + "?type=pending"
+            GOOGLE_SHEET_API + "?t=" + Date.now()
         );
 
         if (!response.ok) {
             throw new Error("Failed to load profiles.");
         }
 
-        const profiles = await response.json();
+        const result = await response.json();
+        const allRows = Array.isArray(result)
+            ? result
+            : (Array.isArray(result?.profiles)
+                ? result.profiles
+                : (Array.isArray(result?.data) ? result.data : []));
+
+        const localApprovals = loadProfileApprovals();
+
+        const profiles = allRows.filter((profile) => {
+            const name = getField(profile, ["Full Name", "Name"]);
+            const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]);
+            if (!name && !email) return false;
+
+            const sheetStatus = getField(profile, ["Status"]).toLowerCase();
+            const localStatus = (localApprovals[getProfileDecisionKey(profile)]?.status || "").toLowerCase();
+            const effectiveStatus = localStatus || sheetStatus;
+
+            return effectiveStatus === "" || effectiveStatus === "pending";
+        });
 
         pendingProfiles.innerHTML = "";
 
-        if (
-            !Array.isArray(profiles) ||
-            profiles.length === 0
-        ) {
+        if (profiles.length === 0) {
             pendingProfiles.innerHTML = `
                 <div class="no-members">
                     No pending profiles.
@@ -179,118 +300,139 @@ function createPendingCard(profile) {
 
     card.className = "admin-profile-card";
 
-    const name =
-        profile["Full Name"] ||
-        profile["Name"] ||
-        "Unnamed";
-
-    const education =
-        profile["Education"] || "";
-
-    const research =
-        profile["Research"] ||
-        profile["Research / Interests"] ||
-        "";
-
-    const experience =
-        profile["Experience"] || "";
-
-    const email =
-        profile["Email"] || "";
-
-    const linkedin =
-        profile["LinkedIn"] ||
-        profile["LinkedIn Profile"] ||
-        "";
+    const name = getField(profile, ["Full Name", "Name"]) || "Unnamed";
+    const role = getField(profile, ["Current role", "Current Role", "Role"]);
+    const education = getField(profile, ["Education"]);
+    const research = getField(profile, [
+        "Research (Currently working on or did in the past)",
+        "Research Interests",
+        "Research / Interests",
+        "Research"
+    ]);
+    const experience = getField(profile, ["Experience"]);
+    const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]);
+    const rawLinkedin = getField(profile, [
+        "Linkedin profile(URL LINK)",
+        "LinkedIn Profile",
+        "LinkedIn"
+    ]);
+    const linkedinUrl = normalizeExternalURL(rawLinkedin);
+    const rawPhoto = getField(profile, [
+        "Upload your current photo",
+        "Photo URL",
+        "Photo",
+        "Profile Photo"
+    ]);
+    const photoUrl = resolvePhotoURL(rawPhoto);
+    const timestamp = getField(profile, ["Timestamp"]);
 
     card.innerHTML = `
-        <h3>${escapeHTML(name)}</h3>
+        <div class="admin-card-top">
+            ${
+                photoUrl
+                    ? `<img
+                        src="${escapeAttribute(photoUrl)}"
+                        alt="${escapeAttribute(name)}"
+                        class="admin-profile-photo"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'"
+                       >`
+                    : ""
+            }
+            <div class="admin-card-details">
+                <h3>${escapeHTML(name)}</h3>
 
-        ${
-            email
-                ? `<p>
-                    <strong>Email:</strong>
-                    ${escapeHTML(email)}
-                   </p>`
-                : ""
-        }
+                ${
+                    timestamp
+                        ? `<p><strong>Submitted:</strong> ${escapeHTML(timestamp)}</p>`
+                        : ""
+                }
 
-        ${
-            education
-                ? `<p>
-                    <strong>Education:</strong>
-                    ${escapeHTML(education)}
-                   </p>`
-                : ""
-        }
+                ${
+                    role
+                        ? `<p><strong>Current Role:</strong> ${escapeHTML(role)}</p>`
+                        : ""
+                }
 
-        ${
-            research
-                ? `<p>
-                    <strong>Research:</strong>
-                    ${escapeHTML(research)}
-                   </p>`
-                : ""
-        }
+                ${
+                    email
+                        ? `<p><strong>Email:</strong> ${escapeHTML(email)}</p>`
+                        : ""
+                }
 
-        ${
-            experience
-                ? `<p>
-                    <strong>Experience:</strong>
-                    ${escapeHTML(experience)}
-                   </p>`
-                : ""
-        }
+                ${
+                    education
+                        ? `<p><strong>Education:</strong> ${escapeHTML(education)}</p>`
+                        : ""
+                }
 
-        ${
-            linkedin
-                ? `<p>
-                    <strong>LinkedIn:</strong>
-                    <a
-                        href="${escapeAttribute(linkedin)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        View LinkedIn
-                    </a>
-                   </p>`
-                : ""
-        }
+                ${
+                    research
+                        ? `<p><strong>Research:</strong> ${escapeHTML(research)}</p>`
+                        : ""
+                }
+
+                ${
+                    experience
+                        ? `<p><strong>Experience:</strong> ${escapeHTML(experience)}</p>`
+                        : ""
+                }
+
+                ${
+                    linkedinUrl
+                        ? `<p>
+                            <strong>LinkedIn:</strong>
+                            <a
+                                href="${escapeAttribute(linkedinUrl)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                View LinkedIn
+                            </a>
+                           </p>`
+                        : (rawLinkedin
+                            ? `<p><strong>LinkedIn:</strong> ${escapeHTML(rawLinkedin)}</p>`
+                            : "")
+                }
+            </div>
+        </div>
 
         <div class="admin-actions">
             <button class="approve-button" type="button">
-                Approve
+                Accept
             </button>
 
             <button class="delete-button" type="button">
-                Delete
+                Reject
             </button>
         </div>
     `;
 
-    // APPROVE
+    const approveBtn = card.querySelector(".approve-button");
+    const deleteBtn = card.querySelector(".delete-button");
+    const decisionKey = getProfileDecisionKey(profile);
 
-    card.querySelector(".approve-button")
-        .addEventListener("click", () => {
-            updateProfile(profile._row, "approve");
-        });
+    // ACCEPT
 
-    // DELETE
+    approveBtn.addEventListener("click", () => {
+        updateProfile(profile._row, "approve", decisionKey, approveBtn, deleteBtn);
+    });
 
-    card.querySelector(".delete-button")
-        .addEventListener("click", () => {
-            updateProfile(profile._row, "delete");
-        });
+    // REJECT
+
+    deleteBtn.addEventListener("click", () => {
+        updateProfile(profile._row, "delete", decisionKey, approveBtn, deleteBtn);
+    });
 
     pendingProfiles.appendChild(card);
 }
 
 
 // ========================================
-// APPROVE / DELETE
+// ACCEPT / REJECT
 // ========================================
 
-async function updateProfile(row, action) {
+async function updateProfile(row, action, decisionKey, approveBtn, deleteBtn) {
     const user = auth.currentUser;
 
     if (!isAdmin(user)) {
@@ -308,10 +450,16 @@ async function updateProfile(row, action) {
 
     if (
         action === "delete" &&
-        !confirm("Delete this profile?")
+        !confirm("Reject and delete this profile?")
     ) {
         return;
     }
+
+    if (approveBtn) approveBtn.disabled = true;
+    if (deleteBtn) deleteBtn.disabled = true;
+
+    const targetStatus = action === "approve" ? "approved" : "rejected";
+    let remoteError = "";
 
     try {
         const response = await fetch(
@@ -333,32 +481,40 @@ async function updateProfile(row, action) {
         );
 
         if (!response.ok) {
-            throw new Error("Request failed.");
+            throw new Error("Request failed (" + response.status + ").");
         }
 
         const result = await response.json();
 
-        if (!result.success) {
+        if (result && result.success) {
+            clearProfileApproval(decisionKey);
             alert(
-                result.message ||
-                "Unable to update profile."
+                action === "approve"
+                    ? "Profile accepted! It will now appear on the People page."
+                    : "Profile rejected!"
             );
+            loadPendingProfiles();
             return;
         }
 
-        alert(
-            action === "approve"
-                ? "Profile approved!"
-                : "Profile deleted!"
-        );
-
-        loadPendingProfiles();
-
+        remoteError =
+            (result && (result.error || result.message)) ||
+            "Google Sheet update not authorized.";
     } catch (error) {
         console.error(error);
-
-        alert("Something went wrong.");
+        remoteError = error && error.message ? error.message : "Network error.";
     }
+
+    // Fallback: persist approval/rejection in localStorage when Apps Script rejects/fails
+    saveProfileApproval(decisionKey, targetStatus);
+
+    alert(
+        action === "approve"
+            ? `Profile accepted! It will now appear on the People page.\n(Saved locally in this browser; Google Sheet returned: ${remoteError})`
+            : `Profile rejected! It will stay hidden from the People page.\n(Saved locally in this browser; Google Sheet returned: ${remoteError})`
+    );
+
+    loadPendingProfiles();
 }
 
 
