@@ -21,19 +21,31 @@ const ADMIN_NOTIFICATION_EMAIL = "nextgenlab1234@gmail.com";
 const EVENTS_API =
     "https://script.google.com/macros/s/AKfycbxbe2jNcLtEtUN3myTvIgZE_R_cscvcaWNXezXAIKY3hQgz2Ko3fpJGGf3FLGiDyXdA/exec";
 
+const LEGACY_POSTER_MAP = {
+    "iitj_campus_hd.jpg": "Symmetrical Campus Roundabout Panorama.png",
+    "bio-inspired.jpg": "bio-inspired.jpg.jpeg",
+    "wearable-robotics.jpg": "wearable-robotics.jpg.jpeg",
+    "applied-ai-robotics.jpg": "applied-ai-robotics.jpg.jpeg",
+    "tele-robotics.jpg": "tele-robotics.jpg.jpeg",
+    "research1.jpg": "research1.jpg.jpeg",
+    "research2.jpg": "research2.jpg.jpeg",
+    "research3.jpg": "research3.jpg.jpeg",
+    "research6.jpg": "research6.jpg.jpeg"
+};
+
 // Distinct gallery images to prevent any repeated pictures
 const UNIQUE_LAB_GALLERY = [
-    { key: "iitj_campus", src: "iitj_campus_hd.jpg", title: "IIT Jodhpur Permanent Campus" },
+    { key: "iitj_campus", src: "Symmetrical Campus Roundabout Panorama.png", title: "IIT Jodhpur Permanent Campus" },
     { key: "rehab_treadmill", src: "wheelchair-treadmill.png", title: "Rehabilitation Gait Platform" },
     { key: "autonomous_rover", src: "c2.jpeg", title: "Autonomous Mobile Robotics" },
-    { key: "bio_flight", src: "bio-inspired.jpg", title: "Bio-Inspired Flapping Robot" },
-    { key: "exoskeleton", src: "wearable-robotics.jpg", title: "Wearable Bionic Exoskeleton" },
-    { key: "ai_manipulator", src: "applied-ai-robotics.jpg", title: "Vision-Guided AI Robot Arm" },
-    { key: "teleoperation", src: "tele-robotics.jpg", title: "Haptic Bilateral Tele-Robotics" },
-    { key: "wing_aero", src: "research1.jpg", title: "Flapping Wing Aerodynamics" },
+    { key: "bio_flight", src: "bio-inspired.jpg.jpeg", title: "Bio-Inspired Flapping Robot" },
+    { key: "exoskeleton", src: "wearable-robotics.jpg.jpeg", title: "Wearable Bionic Exoskeleton" },
+    { key: "ai_manipulator", src: "applied-ai-robotics.jpg.jpeg", title: "Vision-Guided AI Robot Arm" },
+    { key: "teleoperation", src: "tele-robotics.jpg.jpeg", title: "Haptic Bilateral Tele-Robotics" },
+    { key: "wing_aero", src: "research1.jpg.jpeg", title: "Flapping Wing Aerodynamics" },
     { key: "pratham_platform", src: "pratham3.0.png", title: "Pratham 3.0 Autonomous Rover" },
     { key: "micro_fabrication", src: "phrozen-mega-8k.png", title: "8K Additive Prototyping" },
-    { key: "sensor_rig", src: "research2.jpg", title: "Neuromorphic Sensor Rig" }
+    { key: "sensor_rig", src: "research2.jpg.jpeg", title: "Neuromorphic Sensor Rig" }
 ];
 
 // =====================================================
@@ -55,9 +67,9 @@ function resolveEventPoster(event, fallbackIndex = 0) {
         }
     }
 
-    // 2. Clean double extension if present
-    if (poster.endsWith(".jpg.jpeg")) {
-        poster = poster.replace(/\.jpg\.jpeg$/, ".jpg");
+    // 2. Map legacy stripped filenames to real filenames on disk
+    if (LEGACY_POSTER_MAP[poster]) {
+        poster = LEGACY_POSTER_MAP[poster];
     }
 
     // 3. If explicit custom image or base64 data URL provided and valid, keep it
@@ -67,10 +79,9 @@ function resolveEventPoster(event, fallbackIndex = 0) {
 
     // 4. Content-aware assignment of DISTINCT images per event
     const title = String(event.Title || "").toLowerCase();
-    const type = String(event.Type || "").toLowerCase();
 
     if (title.includes("international robotics conference") || (title.includes("conference") && title.includes("international"))) {
-        return "iitj_campus_hd.jpg";
+        return "Symmetrical Campus Roundabout Panorama.png";
     }
     if (title.includes("workshop on wearable") || title.includes("wearable robotics & exoskeletons")) {
         return "wheelchair-treadmill.png";
@@ -79,19 +90,19 @@ function resolveEventPoster(event, fallbackIndex = 0) {
         return "c2.jpeg";
     }
     if (title.includes("winter school") || title.includes("neuromorphic")) {
-        return "bio-inspired.jpg";
+        return "bio-inspired.jpg.jpeg";
     }
     if (title.includes("symposium on wearable") || title.includes("assistive robotics")) {
-        return "wearable-robotics.jpg";
+        return "wearable-robotics.jpg.jpeg";
     }
     if (title.includes("applied ai") || title.includes("manipulation")) {
-        return "applied-ai-robotics.jpg";
+        return "applied-ai-robotics.jpg.jpeg";
     }
     if (title.includes("tele-robotics") || title.includes("teleoperation") || title.includes("haptic")) {
-        return "tele-robotics.jpg";
+        return "tele-robotics.jpg.jpeg";
     }
     if (title.includes("bird flight") || title.includes("mechanics of bird")) {
-        return "research1.jpg";
+        return "research1.jpg.jpeg";
     }
     if (title.includes("pratham") || title.includes("ground robot")) {
         return "pratham3.0.png";
@@ -115,7 +126,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "IIT Jodhpur Permanent Campus, India",
         "Registration Link": "",
         Description: "Annual flagship international robotics conference featuring keynote speakers, plenary tracks, and live demonstrations of cutting-edge robotics research.",
-        Poster: "iitj_campus_hd.jpg"
+        Poster: "Symmetrical Campus Roundabout Panorama.png"
     },
     {
         id: "evt_102",
@@ -151,7 +162,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "SAIDE Seminar Hall & Robotics Lab, IIT Jodhpur",
         "Registration Link": "",
         Description: "Hands-on masterclass exploring avian locomotion, soft actuators, neuromorphic tactile perception, and bio-inspired flight dynamics led by distinguished international researchers.",
-        Poster: "bio-inspired.jpg"
+        Poster: "bio-inspired.jpg.jpeg"
     },
     {
         id: "evt_105",
@@ -163,7 +174,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "Auditorium Complex, IIT Jodhpur Permanent Campus",
         "Registration Link": "",
         Description: "A premier gathering of roboticists, clinicians, and biomedical engineers discussing human-robot sensorimotor interfacing, biomechanics, and rehabilitation exoskeletons.",
-        Poster: "wearable-robotics.jpg"
+        Poster: "wearable-robotics.jpg.jpeg"
     },
     {
         id: "evt_106",
@@ -175,7 +186,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "IIT Jodhpur Permanent Campus & Virtual Hybrid",
         "Registration Link": "",
         Description: "Focusing on reinforcement learning for quadrupeds, vision-language-action (VLA) foundation models for manipulation, and sim-to-real transfer.",
-        Poster: "applied-ai-robotics.jpg"
+        Poster: "applied-ai-robotics.jpg.jpeg"
     },
     {
         id: "evt_107",
@@ -187,7 +198,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "BIRDLab Robotics Experimental Facility, IIT Jodhpur",
         "Registration Link": "",
         Description: "Participants explored bilateral teleoperation architectures, force feedback bilateral control, and high-fidelity haptic rendering for extreme environments.",
-        Poster: "tele-robotics.jpg"
+        Poster: "tele-robotics.jpg.jpeg"
     },
     {
         id: "evt_108",
@@ -199,7 +210,7 @@ const DEFAULT_LAB_EVENTS = [
         Location: "Virtual Seminar via Webex / SAIDE Hall",
         "Registration Link": "",
         Description: "Special invited lecture by Dr. Bhivraj Suthar and guest keynote speakers on unsteady aerodynamics and morphological computation in avian robotics.",
-        Poster: "research1.jpg"
+        Poster: "research1.jpg.jpeg"
     },
     {
         id: "evt_109",
@@ -445,7 +456,7 @@ function setStagedPoster(src, name = "Custom Event Poster", info = "Image attach
     if (posterPreviewImg) {
         posterPreviewImg.onerror = function() {
             this.onerror = null;
-            this.src = "iitj_campus_hd.jpg";
+            this.src = "Symmetrical Campus Roundabout Panorama.png";
         };
         posterPreviewImg.src = src;
     }
@@ -652,7 +663,7 @@ function renderAdminEventsList(events) {
                 <img
                     src="${escapeHtml(posterUrl)}"
                     alt="Poster"
-                    onerror="this.onerror=null; this.src='iitj_campus_hd.jpg';"
+                    onerror="this.onerror=null; this.src='Symmetrical Campus Roundabout Panorama.png';"
                 >
                 <span class="poster-zoom-pill"><i class="fa-solid fa-expand"></i></span>
             </div>
@@ -1044,7 +1055,7 @@ function openLightbox(src, caption = "") {
     if (!lightboxModal || !lightboxImg) return;
     lightboxImg.onerror = function() {
         this.onerror = null;
-        this.src = "iitj_campus_hd.jpg";
+        this.src = "Symmetrical Campus Roundabout Panorama.png";
     };
     lightboxImg.src = src;
     if (lightboxCaption) lightboxCaption.textContent = caption;

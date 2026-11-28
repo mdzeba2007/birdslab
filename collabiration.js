@@ -7,6 +7,78 @@ const progressBar = document.getElementById("progressBar");
 
 let scrollDirection = 1;
 let autoScrollTimer = null;
+let isCarouselPaused = false;
+
+// Official websites and information for collaboration partner institutions
+const COLLABORATION_DETAILS = {
+  sogang: {
+    info: "Private Jesuit research university in Seoul, South Korea, recognized for engineering, sciences, and interdisciplinary research.",
+    website: "https://www.sogang.ac.kr",
+  },
+  "sogang university": {
+    info: "Private Jesuit research university in Seoul, South Korea, recognized for engineering, sciences, and interdisciplinary research.",
+    website: "https://www.sogang.ac.kr",
+  },
+  "khalifa university": {
+    info: "Leading public research university in Abu Dhabi, UAE, focused on advanced science, engineering, and robotics innovation.",
+    website: "https://www.ku.ac.ae",
+  },
+  "iit delhi": {
+    info: "Premier public technical and research university (Institute of National Importance) in New Delhi, India.",
+    website: "https://home.iitd.ac.in",
+  },
+  "iit gandhinagar": {
+    info: "Public engineering and research institute in Gandhinagar, Gujarat, India, known for interdisciplinary research and innovation.",
+    website: "https://www.iitgn.ac.in",
+  },
+  "university of siena": {
+    info: "Historic public research university founded in 1240 in Siena, Italy, renowned for science, engineering, medicine, and humanities.",
+    website: "https://www.unisi.it",
+  },
+  kaist: {
+    info: "South Korea's premier science and engineering research university in Daejeon, globally renowned for robotics and technology.",
+    website: "https://www.kaist.ac.kr",
+  },
+  "cnu, korea": {
+    info: "Chungnam National University — leading national flagship public research university in Daejeon, South Korea.",
+    website: "https://www.cnu.ac.kr",
+  },
+  "cnu korea": {
+    info: "Chungnam National University — leading national flagship public research university in Daejeon, South Korea.",
+    website: "https://www.cnu.ac.kr",
+  },
+  "chungnam national university": {
+    info: "Leading national flagship public research university in Daejeon, South Korea.",
+    website: "https://www.cnu.ac.kr",
+  },
+  "jaipur foot": {
+    info: "BMVSS (Jaipur, India) — humanitarian organization developing low-cost, flexible prosthetic limbs and assistive rehabilitation solutions.",
+    website: "https://www.jaipurfoot.org",
+  },
+};
+
+function normalizeWebsiteURL(url) {
+  const trimmed = String(url || "").trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return "https://" + trimmed;
+}
+
+function getCollaborationDetails(name) {
+  const normalized = String(name || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+  if (COLLABORATION_DETAILS[normalized]) {
+    return COLLABORATION_DETAILS[normalized];
+  }
+
+  const partialKey = Object.keys(COLLABORATION_DETAILS).find(
+    (key) => normalized.includes(key) || key.includes(normalized)
+  );
+  return partialKey ? COLLABORATION_DETAILS[partialKey] : { info: "", website: "" };
+}
 
 // Read a field from a Google Sheets row
 function getField(item, names) {
@@ -32,7 +104,7 @@ function convertDriveURL(url) {
   return url;
 }
 
-// Create a card with visible text, even if no photo is available
+// Create a clickable card with college info and website redirect
 function createCollaborationCard(item) {
   const name = getField(item, ["Name", "name"]);
   const category =
@@ -44,11 +116,37 @@ function createCollaborationCard(item) {
     "Image",
     "image",
   ]);
+  const sheetWebsite = getField(item, [
+    "Website",
+    "Website URL",
+    "Website Link",
+    "College Website",
+    "URL",
+    "Link",
+  ]);
+  const sheetInfo = getField(item, [
+    "Info",
+    "Information",
+    "Description",
+    "About",
+    "Details",
+  ]);
 
   if (!name) return null;
 
-  const card = document.createElement("div");
+  const fallback = getCollaborationDetails(name);
+  const websiteURL = normalizeWebsiteURL(sheetWebsite || fallback.website);
+  const infoText = sheetInfo || fallback.info;
+
+  const card = document.createElement(websiteURL ? "a" : "div");
   card.className = "card";
+
+  if (websiteURL) {
+    card.href = websiteURL;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.title = `Visit ${name} official website`;
+  }
 
   card.style.position = "relative";
   card.style.minHeight = "220px";
@@ -67,18 +165,7 @@ function createCollaborationCard(item) {
   const overlay = document.createElement("div");
   overlay.className = "card-overlay";
 
-  overlay.style.position = "absolute";
-  overlay.style.left = "0";
-  overlay.style.right = "0";
-  overlay.style.bottom = "0";
-  overlay.style.padding = "20px";
-  overlay.style.background = "rgba(0, 0, 0, 0.68)";
-  overlay.style.color = "#ffffff";
-  overlay.style.opacity = "1";
-  overlay.style.visibility = "visible";
-  overlay.style.zIndex = "2";
-
-  const categoryText = document.createElement("p");
+  const categoryText = document.createElement("span");
   categoryText.className = "card-category";
   categoryText.textContent = category;
 
@@ -88,6 +175,21 @@ function createCollaborationCard(item) {
 
   overlay.appendChild(categoryText);
   overlay.appendChild(nameText);
+
+  if (infoText) {
+    const infoEl = document.createElement("p");
+    infoEl.className = "card-info";
+    infoEl.textContent = infoText;
+    overlay.appendChild(infoEl);
+  }
+
+  if (websiteURL) {
+    const linkBadge = document.createElement("span");
+    linkBadge.className = "card-link-badge";
+    linkBadge.textContent = "Visit Website ↗";
+    overlay.appendChild(linkBadge);
+  }
+
   card.appendChild(overlay);
 
   return card;
@@ -160,11 +262,23 @@ function updateProgressBar() {
 if (track && progressBar) {
   track.addEventListener("scroll", updateProgressBar);
   window.addEventListener("resize", updateProgressBar);
+  track.addEventListener("mouseenter", () => {
+    isCarouselPaused = true;
+  });
+  track.addEventListener("mouseleave", () => {
+    isCarouselPaused = false;
+  });
+  track.addEventListener("focusin", () => {
+    isCarouselPaused = true;
+  });
+  track.addEventListener("focusout", () => {
+    isCarouselPaused = false;
+  });
 }
 
 // Auto-scroll back and forth
 function autoScroll() {
-  if (!track) return;
+  if (!track || isCarouselPaused) return;
 
   const maxScroll = track.scrollWidth - track.clientWidth;
 

@@ -19,7 +19,7 @@ const ACHIEVEMENT_IMAGE_RULES = [
     },
     {
         keywords: ["international conference", "international"],
-        src: "achievement-international-conference.jpg"
+        src: "bio-inspired.jpg.jpeg"
     },
     {
         keywords: ["research excellence", "excellence award", "excellence"],
@@ -39,7 +39,7 @@ const ACHIEVEMENT_IMAGE_RULES = [
     },
     {
         keywords: ["national conference", "national"],
-        src: "achievement-national-conference.jpg"
+        src: "c2.jpeg"
     }
 ];
 
@@ -156,38 +156,6 @@ function getDriveImageCandidates(driveId) {
         "https://drive.google.com/thumbnail?id=" + id + "&sz=w1000",
         "https://drive.usercontent.google.com/download?id=" + id + "&export=view"
     ];
-}
-
-function isPlaceholderURL(url) {
-    return /^https?:\/\/(www\.)?example\.(com|org|net)(\/|$)/i.test(String(url || "").trim());
-}
-
-function getRelatedAchievementImage(item, rawUrl) {
-    const title = String(item && item.title ? item.title : "").toLowerCase();
-    const url = String(rawUrl || "").toLowerCase();
-
-    if (title.includes("paper") || url.includes("image1.")) {
-        return "achievement-paper-award.jpg";
-    }
-    if (title.includes("international conference") || url.includes("image2.")) {
-        return "bio-inspired.jpg.jpeg";
-    }
-    if (title.includes("excellence") || url.includes("image3.")) {
-        return "achievement-excellence-award.jpg";
-    }
-    if (title.includes("patent") || url.includes("image4.")) {
-        return "achievement-patent.jpg";
-    }
-    if (title.includes("student") || url.includes("image5.")) {
-        return "achievement-student-research.jpg";
-    }
-    if (title.includes("workshop") || url.includes("image6.")) {
-        return "achievement-workshop.jpg";
-    }
-    if (title.includes("national conference") || url.includes("image7.")) {
-        return "c2.jpeg";
-    }
-    return "bio-inspired.jpg.jpeg";
 }
 
 function normalizeType(rawType) {

@@ -1,229 +1,10 @@
-// ============================================================
-// EVENTS GOOGLE SHEET API & STORAGE KEYS
-// ============================================================
-
-const EVENTS_API =
-    "https://script.google.com/macros/s/AKfycbxbe2jNcLtEtUN3myTvIgZE_R_cscvcaWNXezXAIKY3hQgz2Ko3fpJGGf3FLGiDyXdA/exec";
-
-const EVENTS_STORAGE_KEY = "birdlab_custom_events";
-const REGISTRATIONS_STORAGE_KEY = "birdlab_event_registrations";
-const CONNECTED_SHEET_URL = "https://docs.google.com/spreadsheets/d/1CSlzKRnWN2CtiKCHTJUowHMF13_MdQBHNAUml7ouAvI/edit?gid=0#gid=0";
-const ADMIN_NOTIFICATION_EMAIL = "nextgenlab1234@gmail.com";
-
-// ============================================================
-// DIVERSE LAB GALLERY (EACH EVENT RECEIVES A UNIQUE PICTURE)
-// ============================================================
-
-const UNIQUE_LAB_GALLERY = [
-    { key: "iitj_campus", src: "iitj_campus_hd.jpg", title: "IIT Jodhpur Permanent Campus" },
-    { key: "bio_flight", src: "bio-inspired.jpg", title: "Bio-Inspired Flapping Robot" },
-    { key: "exoskeleton", src: "wearable-robotics.jpg", title: "Wearable Bionic Exoskeleton" },
-    { key: "rehab_treadmill", src: "wheelchair-treadmill.png", title: "Rehabilitation Gait Platform" },
-    { key: "autonomous_rover", src: "c2.jpeg", title: "Autonomous Mobile Robotics" },
-    { key: "ai_manipulator", src: "applied-ai-robotics.jpg", title: "Vision-Guided AI Robot Arm" },
-    { key: "teleoperation", src: "tele-robotics.jpg", title: "Haptic Bilateral Tele-Robotics" },
-    { key: "wing_aero", src: "research1.jpg", title: "Flapping Wing Aerodynamics" },
-    { key: "pratham_platform", src: "pratham3.0.png", title: "Pratham 3.0 Autonomous Rover" },
-    { key: "micro_fabrication", src: "phrozen-mega-8k.png", title: "8K Additive Prototyping" },
-    { key: "sensor_rig", src: "research2.jpg", title: "Neuromorphic Sensor Rig" },
-    { key: "actuators", src: "cubemars-ak.png", title: "High-Torque Bionic Actuator" }
-];
-
-// ============================================================
-// SMART IMAGE RESOLVER (GUARANTEES DISTINCT, UNIQUE IMAGES)
-// ============================================================
-
-function resolveEventPoster(event, fallbackIndex = 0) {
-    if (!event) return UNIQUE_LAB_GALLERY[fallbackIndex % UNIQUE_LAB_GALLERY.length].src;
-
-    let poster = String(event.Poster || event["Poster Link"] || "").trim();
-
-    // 1. Google Drive Share URL -> Direct High-Res Image Stream
-    if (poster.includes("drive.google.com")) {
-        const fileIdMatch =
-            poster.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
-            poster.match(/id=([a-zA-Z0-9_-]+)/);
-        if (fileIdMatch && fileIdMatch[1]) {
-            return `https://lh3.googleusercontent.com/d/${fileIdMatch[1]}`;
-        }
-    }
-
-    // 2. Clean double extension if present
-    if (poster.endsWith(".jpg.jpeg")) {
-        poster = poster.replace(/\.jpg\.jpeg$/, ".jpg");
-    }
-
-    // 3. If explicit custom image or base64 data URL provided and it's not a generic default, keep it
-    if (poster !== "" && !poster.includes("undefined") && !poster.includes("null")) {
-        return poster;
-    }
-
-    // 4. Content-aware assignment of DISTINCT images per event
-    const title = String(event.Title || "").toLowerCase();
-    const type = String(event.Type || "").toLowerCase();
-
-    // Event-specific mapping to guarantee zero duplicate images
-    if (title.includes("international robotics conference") || (title.includes("conference") && title.includes("international"))) {
-        return "iitj_campus_hd.jpg"; // Grand IITJ campus landmark
-    }
-    if (title.includes("workshop on wearable") || title.includes("wearable robotics & exoskeletons")) {
-        return "wheelchair-treadmill.png"; // Instrumented gait testing
-    }
-    if (title.includes("chen") || title.includes("sarah") || title.includes("future of bio-inspired")) {
-        return "c2.jpeg"; // Distinguished MIT speaker keynote presentation
-    }
-    if (title.includes("winter school") || title.includes("neuromorphic")) {
-        return "bio-inspired.jpg"; // Avian biomimetic robot
-    }
-    if (title.includes("symposium on wearable") || title.includes("assistive robotics")) {
-        return "wearable-robotics.jpg"; // Full human exoskeleton suit
-    }
-    if (title.includes("applied ai") || title.includes("manipulation")) {
-        return "applied-ai-robotics.jpg"; // 6-DOF industrial robot arm
-    }
-    if (title.includes("tele-robotics") || title.includes("teleoperation") || title.includes("haptic")) {
-        return "tele-robotics.jpg"; // Master-slave teleoperation station
-    }
-    if (title.includes("bird flight") || title.includes("mechanics of bird")) {
-        return "research1.jpg"; // Flapping wing aerodynamic wind tunnel
-    }
-    if (title.includes("pratham") || title.includes("ground robot")) {
-        return "pratham3.0.png"; // Autonomous mobile platform
-    }
-    if (title.includes("additive") || title.includes("fabrication") || title.includes("prototyping")) {
-        return "phrozen-mega-8k.png"; // 8K precision micro-manufacturing
-    }
-
-    // 5. Fallback from unique gallery by sequential index (guarantees diverse images)
-    return UNIQUE_LAB_GALLERY[fallbackIndex % UNIQUE_LAB_GALLERY.length].src;
-}
-
-// ============================================================
-// DEFAULT LAB EVENTS (10 EVENTS, 10 COMPLETELY UNIQUE PICTURES)
-// ============================================================
-
-const DEFAULT_LAB_EVENTS = [
-    {
-        id: "evt_101",
-        Title: "International Robotics Conference 2026",
-        Type: "Conference",
-        Status: "Upcoming",
-        Date: "March 17-18, 2027",
-        Time: "09:00 AM - 06:00 PM IST",
-        Location: "IIT Jodhpur Permanent Campus, India",
-        "Registration Link": "",
-        Description: "Annual flagship international robotics conference featuring keynote speakers, plenary tracks, and live demonstrations of cutting-edge robotics research.",
-        Poster: "iitj_campus_hd.jpg"
-    },
-    {
-        id: "evt_102",
-        Title: "Workshop on Wearable Robotics & Exoskeletons",
-        Type: "Workshop",
-        Status: "Upcoming",
-        Date: "March 17-18, 2028",
-        Time: "10:00 AM - 05:00 PM IST",
-        Location: "BIRD Lab, IIT Jodhpur",
-        "Registration Link": "",
-        Description: "Hands-on workshop exploring sensorimotor rehabilitation, instrumented motion-capture treadmills, and robotic exoskeleton assistive platforms.",
-        Poster: "wheelchair-treadmill.png"
-    },
-    {
-        id: "evt_103",
-        Title: "Guest Lecture: Future of Bio-Inspired Mechanisms",
-        Type: "Guest Lecture",
-        Status: "Upcoming",
-        Date: "March 17-18, 2029",
-        Time: "03:30 PM - 05:00 PM IST",
-        Location: "Online via Webex / SAIDE Hall",
-        "Registration Link": "",
-        Description: "Distinguished keynote lecture by Dr. Sarah Chen from MIT on biomimetic actuators, morphological computation, and compliant mechanisms.",
-        Poster: "c2.jpeg"
-    },
-    {
-        id: "evt_104",
-        Title: "International Winter School on Bio-Inspired Robotics & Neuromorphic Systems",
-        Type: "Workshop",
-        Status: "Upcoming",
-        Date: "November 18-22, 2026",
-        Time: "09:30 AM - 05:00 PM IST",
-        Location: "SAIDE Seminar Hall & Robotics Lab, IIT Jodhpur",
-        "Registration Link": "",
-        Description: "Hands-on masterclass exploring avian locomotion, soft actuators, neuromorphic tactile perception, and bio-inspired flight dynamics led by distinguished international researchers.",
-        Poster: "bio-inspired.jpg"
-    },
-    {
-        id: "evt_105",
-        Title: "Symposium on Assistive Robotics & Human-Machine Interfacing",
-        Type: "Symposium",
-        Status: "Upcoming",
-        Date: "December 08, 2026",
-        Time: "10:00 AM - 04:30 PM IST",
-        Location: "Auditorium Complex, IIT Jodhpur Permanent Campus",
-        "Registration Link": "",
-        Description: "A premier gathering of roboticists, clinicians, and biomedical engineers discussing human-robot sensorimotor interfacing, biomechanics, and rehabilitation exoskeletons.",
-        Poster: "wearable-robotics.jpg"
-    },
-    {
-        id: "evt_106",
-        Title: "Applied AI in Robotics & Autonomous Robotic Manipulation",
-        Type: "Conference",
-        Status: "Upcoming",
-        Date: "January 14-16, 2027",
-        Time: "09:00 AM - 06:00 PM IST",
-        Location: "IIT Jodhpur Permanent Campus & Virtual Hybrid",
-        "Registration Link": "",
-        Description: "Focusing on reinforcement learning for quadrupeds, vision-language-action (VLA) foundation models for manipulation, and sim-to-real transfer.",
-        Poster: "applied-ai-robotics.jpg"
-    },
-    {
-        id: "evt_107",
-        Title: "National Workshop on Tele-Robotics & Haptic Teleoperation Systems",
-        Type: "Workshop",
-        Status: "Past",
-        Date: "October 10-12, 2026",
-        Time: "10:00 AM - 05:00 PM IST",
-        Location: "BIRDLab Robotics Experimental Facility, IIT Jodhpur",
-        "Registration Link": "",
-        Description: "Participants explored bilateral teleoperation architectures, force feedback bilateral control, and high-fidelity haptic rendering for extreme environments.",
-        Poster: "tele-robotics.jpg"
-    },
-    {
-        id: "evt_108",
-        Title: "Distinguished Lecture: Bio-Mechanics of Bird Flight & Flapping Wings",
-        Type: "Guest Lecture",
-        Status: "Past",
-        Date: "August 24, 2026",
-        Time: "03:30 PM - 05:00 PM IST",
-        Location: "Virtual Seminar via Webex / SAIDE Hall",
-        "Registration Link": "",
-        Description: "Special invited lecture by Dr. Bhivraj Suthar and guest keynote speakers on unsteady aerodynamics and morphological computation in avian robotics.",
-        Poster: "research1.jpg"
-    },
-    {
-        id: "evt_109",
-        Title: "Pratham 3.0 Autonomous Ground Robot Field Demonstration",
-        Type: "Symposium",
-        Status: "Past",
-        Date: "July 15, 2026",
-        Time: "11:00 AM - 03:00 PM IST",
-        Location: "Outdoor Robotics Testing Grounds, IIT Jodhpur",
-        "Registration Link": "",
-        Description: "Live field trial and operational demonstration of the Pratham 3.0 autonomous all-terrain mobile robot with multi-modal LiDAR SLAM.",
-        Poster: "pratham3.0.png"
-    },
-    {
-        id: "evt_110",
-        Title: "Masterclass on 3D Additive Fabrication & Micro-Prototyping",
-        Type: "Workshop",
-        Status: "Past",
-        Date: "May 20, 2026",
-        Time: "09:30 AM - 04:30 PM IST",
-        Location: "BIRDLab Fabrication Suite, IIT Jodhpur",
-        "Registration Link": "",
-        Description: "Intensive training on sub-micron resin additive manufacturing and high-precision rapid prototyping for biomimetic robot components.",
-        Poster: "phrozen-mega-8k.png"
-    }
-];
+import {
+    EVENTS_API,
+    REGISTRATIONS_STORAGE_KEY,
+    ADMIN_NOTIFICATION_EMAIL,
+    resolveEventPoster,
+    loadSynchronizedEvents
+} from "./events-store.js";
 
 // Current State
 let allLoadedEvents = [];
@@ -257,127 +38,11 @@ async function loadEvents() {
         `;
     }
 
-    // 1. Check local storage from admin panel
-    let localEvents = null;
-    try {
-        const stored = localStorage.getItem(EVENTS_STORAGE_KEY);
-        if (stored) {
-            localEvents = JSON.parse(stored);
-        }
-    } catch (e) {
-        console.warn("Notice: Error parsing local stored events:", e);
-    }
+    const { events: syncedEvents, calendarEvents } = await loadSynchronizedEvents();
+    allLoadedEvents = syncedEvents;
+    events = calendarEvents;
 
-    // 2. Fetch live Google Sheet events in parallel
-    let sheetEvents = [];
-    try {
-        const response = await fetch(EVENTS_API + "?t=" + Date.now());
-        if (response.ok) {
-            const data = await response.json();
-            sheetEvents = (data.events || []).filter(function (event) {
-                return String(event.Status || "").trim().toLowerCase() !== "inactive";
-            });
-        }
-    } catch (error) {
-        console.warn("Notice: Google Sheets API unreachable, using local lab data.", error);
-    }
-
-    // 3. Assemble events list
-    let finalEvents = [];
-
-    if (Array.isArray(localEvents) && localEvents.length > 0) {
-        finalEvents = [...localEvents];
-
-        // Merge any sheet events not in local
-        sheetEvents.forEach(function (sheetItem, sIdx) {
-            const exists = finalEvents.some(function (evt) {
-                return (
-                    evt.Title &&
-                    sheetItem.Title &&
-                    evt.Title.trim().toLowerCase() === sheetItem.Title.trim().toLowerCase()
-                );
-            });
-
-            if (!exists) {
-                const sheetEvt = {
-                    id: "evt_sheet_" + Math.random().toString(36).substring(2, 9),
-                    Title: sheetItem.Title || "Untitled Event",
-                    Type: sheetItem.Type || "Event",
-                    Status: sheetItem.Status && sheetItem.Status.toLowerCase() === "past" ? "Past" : "Upcoming",
-                    Date: sheetItem.Date || "",
-                    Time: sheetItem.Time || "",
-                    Location: sheetItem.Location || "",
-                    "Registration Link": sheetItem["Registration Link"] || "",
-                    Description: sheetItem.Description || "",
-                    Poster: sheetItem.Poster || sheetItem["Poster Link"] || ""
-                };
-                sheetEvt.Poster = resolveEventPoster(sheetEvt, sIdx);
-                finalEvents.push(sheetEvt);
-            }
-        });
-    } else if (sheetEvents.length > 0) {
-        finalEvents = sheetEvents.map(function (sheetItem, idx) {
-            const sheetEvt = {
-                id: "evt_sheet_" + idx,
-                Title: sheetItem.Title || "Untitled Event",
-                Type: sheetItem.Type || "Event",
-                Status: sheetItem.Status && sheetItem.Status.toLowerCase() === "past" ? "Past" : "Upcoming",
-                Date: sheetItem.Date || "",
-                Time: sheetItem.Time || "",
-                Location: sheetItem.Location || "",
-                "Registration Link": sheetItem["Registration Link"] || "",
-                Description: sheetItem.Description || "",
-                Poster: sheetItem.Poster || sheetItem["Poster Link"] || ""
-            };
-            sheetEvt.Poster = resolveEventPoster(sheetEvt, idx);
-            return sheetEvt;
-        });
-
-        // Complement with lab default past events so archive is rich
-        DEFAULT_LAB_EVENTS.filter(e => e.Status === "Past").forEach(p => {
-            const exists = finalEvents.some(f => f.Title.toLowerCase() === p.Title.toLowerCase());
-            if (!exists) finalEvents.push(p);
-        });
-    } else {
-        // Fallback default events
-        finalEvents = [...DEFAULT_LAB_EVENTS];
-    }
-
-    // 4. Strict Deduplication of Images: Ensure every single event has a UNIQUE poster
-    const usedImages = new Set();
-    finalEvents.forEach(function (evt, idx) {
-        let poster = resolveEventPoster(evt, idx);
-
-        // If this image was already assigned to a previous event, pick next unused from gallery
-        if (usedImages.has(poster)) {
-            const unused = UNIQUE_LAB_GALLERY.find(g => !usedImages.has(g.src));
-            if (unused) {
-                poster = unused.src;
-            }
-        }
-
-        evt.Poster = poster;
-        usedImages.add(poster);
-
-        // Sanitize any generic Google Forms links from previous sessions
-        const rawLink = String(evt["Registration Link"] || "").trim();
-        if (
-            rawLink === "https://docs.google.com/forms" ||
-            rawLink === "https://docs.google.com/forms/" ||
-            rawLink === "https://docs.google.com/forms/u/0" ||
-            rawLink === "https://docs.google.com/forms/u/0/"
-        ) {
-            evt["Registration Link"] = "";
-        }
-    });
-
-    // Save back to localStorage so user gets permanent unique pictures
-    try {
-        localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(finalEvents));
-    } catch (e) {}
-
-    allLoadedEvents = finalEvents;
-    console.log("TOTAL EVENTS LOADED (ALL UNIQUE PICTURES):", allLoadedEvents.length);
+    console.log("TOTAL EVENTS LOADED (SYNCHRONIZED):", allLoadedEvents.length);
 
     // Render separated upcoming and past events
     renderOrganizedEvents();
@@ -390,6 +55,11 @@ async function loadEvents() {
 
     // Initialize course & event registration modal
     setupEventRegistrationModal();
+
+    // Render calendar
+    if (monthYear && daysContainer) {
+        generateCalendar();
+    }
 }
 
 // ============================================================
@@ -414,8 +84,13 @@ function renderOrganizedEvents() {
     const filteredEvents = allLoadedEvents.filter(function (event) {
         // Category filter
         const category = String(event.Type || "event").trim().toLowerCase();
-        if (activeCategoryFilter !== "all" && !category.includes(activeCategoryFilter)) {
-            return false;
+        if (activeCategoryFilter !== "all") {
+            const matchesCategory =
+                category.includes(activeCategoryFilter) ||
+                (activeCategoryFilter === "guest lecture" && category.includes("lecture"));
+            if (!matchesCategory) {
+                return false;
+            }
         }
 
         // Search query
@@ -532,7 +207,7 @@ function createEventCard(event, isUpcoming, index) {
                 alt="${escapeAttr(event.Title || 'Event Poster Flyer')}"
                 class="event-poster-image"
                 loading="lazy"
-                onerror="this.onerror=null; this.src='iitj_campus_hd.jpg';"
+                onerror="this.onerror=null; this.src='Symmetrical Campus Roundabout Panorama.png';"
             >
             <div class="event-poster-overlay">
                 <span class="poster-zoom-btn">
@@ -803,7 +478,7 @@ function openPosterModal(src, title, typeLabel, date) {
 
     modalImg.onerror = function () {
         this.onerror = null;
-        this.src = "iitj_campus_hd.jpg";
+        this.src = "Symmetrical Campus Roundabout Panorama.png";
     };
 
     modalImg.src = src;
@@ -981,9 +656,6 @@ Institution / College: ${institution || 'Not Provided'}
 Contact Phone / WhatsApp: ${phone || 'Not Provided'}
 Submitted At: ${dateFormatted}
 Routing Recipient: ${ADMIN_NOTIFICATION_EMAIL}
-
-Connected Google Sheet:
-${CONNECTED_SHEET_URL}
 =====================================================`
             );
             const mailtoUrl = `mailto:${ADMIN_NOTIFICATION_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
@@ -995,7 +667,6 @@ ${CONNECTED_SHEET_URL}
             const receiptEmail = document.getElementById("receiptEmail");
             const receiptQual = document.getElementById("receiptQual");
             const mailtoBtn = document.getElementById("receiptMailtoBtn");
-            const sheetBtn = document.getElementById("receiptSheetBtn");
 
             if (receiptTitle) receiptTitle.textContent = eventTitle;
             if (receiptName) receiptName.textContent = fullName;
@@ -1003,7 +674,6 @@ ${CONNECTED_SHEET_URL}
             if (receiptEmail) receiptEmail.textContent = email;
             if (receiptQual) receiptQual.textContent = qualification;
             if (mailtoBtn) mailtoBtn.href = mailtoUrl;
-            if (sheetBtn) sheetBtn.href = CONNECTED_SHEET_URL;
 
             // Switch from Form to Success view
             if (formView) formView.style.display = "none";
@@ -1055,26 +725,8 @@ function closeRegistrationModal() {
 }
 
 // ============================================================
-// INITIALIZE
+// INITIALIZE & FIREBASE CALENDAR
 // ============================================================
-
-document.addEventListener("DOMContentLoaded", function () {
-    loadEvents();
-
-    // Ensure sheet access button points to the connected responses Google Sheet
-    const sheetBtn = document.querySelector(".sheet-access-btn");
-    if (sheetBtn) {
-        sheetBtn.href = CONNECTED_SHEET_URL;
-    }
-});
-
-import { db } from "./firebase.js";
-
-import {
-    collection,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-
 
 const monthYear = document.getElementById("month-year");
 const daysContainer = document.getElementById("days");
@@ -1088,41 +740,14 @@ const eventInfo = document.getElementById("event-info");
 let currentDate = new Date();
 
 
-// Store Firebase events
+// Store calendar events (populated by loadSynchronizedEvents)
 let events = [];
-
-
-// GET EVENTS FROM FIREBASE
-async function getEvents() {
-
-    try {
-
-        const snapshot = await getDocs(
-            collection(db, "calendar")
-        );
-
-        events = [];
-
-        snapshot.forEach(function (doc) {
-
-            events.push(doc.data());
-
-        });
-
-        console.log("Events from Firebase:", events);
-
-        generateCalendar();
-
-    } catch (error) {
-
-        console.error("Error getting events:", error);
-
-    }
-}
 
 
 // GENERATE CALENDAR
 function generateCalendar() {
+
+    if (!monthYear || !daysContainer) return;
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -1233,6 +858,8 @@ function generateCalendar() {
 // SHOW EVENT
 function showEvent(dateString) {
 
+    if (!eventInfo) return;
+
     const event =
         events.find(function (event) {
 
@@ -1252,17 +879,17 @@ function showEvent(dateString) {
 
     eventInfo.innerHTML = `
 
-        <h3>${event.title}</h3>
+        <h3>${escapeHtml(event.title || "")}</h3>
 
-        <p>📅 ${event.date}</p>
+        <p>📅 ${escapeHtml(event.date || "")}</p>
 
-        <p>🕒 ${event.time || "Time not specified"}</p>
+        <p>🕒 ${escapeHtml(event.time || "Time not specified")}</p>
 
-        <p>📍 ${event.location || "Location not specified"}</p>
+        <p>📍 ${escapeHtml(event.location || "Location not specified")}</p>
 
-        <p>${event.info}</p>
+        <p>${escapeHtml(event.info || "")}</p>
 
-        <button id="show-more">
+        <button id="show-more" type="button">
             Show more
         </button>
 
@@ -1270,46 +897,59 @@ function showEvent(dateString) {
 
 
     // Show more button
-    document
-        .getElementById("show-more")
-        .addEventListener("click", function () {
+    const showMoreBtn = document.getElementById("show-more");
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener("click", function () {
 
             alert(
-                `Title: ${event.title}\n\n` +
-                `Date: ${event.date}\n` +
-                `Time: ${event.time}\n` +
-                `Location: ${event.location}\n\n` +
-                `Information: ${event.info}`
+                `Title: ${event.title || ""}\n\n` +
+                `Date: ${event.date || ""}\n` +
+                `Time: ${event.time || "Time not specified"}\n` +
+                `Location: ${event.location || "Location not specified"}\n\n` +
+                `Information: ${event.info || ""}`
             );
 
         });
+    }
 
 }
 
 
 // PREVIOUS MONTH
-prevButton.addEventListener("click", function () {
+if (prevButton) {
+    prevButton.addEventListener("click", function () {
 
-    currentDate.setMonth(
-        currentDate.getMonth() - 1
-    );
+        currentDate.setMonth(
+            currentDate.getMonth() - 1
+        );
 
-    generateCalendar();
+        generateCalendar();
 
-});
+    });
+}
 
 
 // NEXT MONTH
-nextButton.addEventListener("click", function () {
+if (nextButton) {
+    nextButton.addEventListener("click", function () {
 
-    currentDate.setMonth(
-        currentDate.getMonth() + 1
-    );
+        currentDate.setMonth(
+            currentDate.getMonth() + 1
+        );
 
-    generateCalendar();
+        generateCalendar();
 
-});
+    });
+}
 
 
 // START
-getEvents();
+function initEventsPage() {
+    loadEvents();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEventsPage);
+} else {
+    initEventsPage();
+}

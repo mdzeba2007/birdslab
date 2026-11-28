@@ -1332,6 +1332,42 @@ body {
 }
 
 /* =========================================================
+   PEOPLE-STYLE WEBSITE ADMINISTRATION SECTION
+========================================================= */
+
+.admin-access {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 4.5% 8px;
+    text-align: left;
+}
+
+.admin-access h3 {
+    color: #111827;
+    font-size: 18.72px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.admin-access .admin-button {
+    color: #0000ee;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: underline;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline;
+}
+
+.admin-access .admin-button:visited {
+    color: #551a8b;
+}
+
+/* =========================================================
    LIGHTBOX POSTER MODAL
 ========================================================= */
 

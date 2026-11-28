@@ -197,28 +197,6 @@
                 <div id="eventsGrid" style="display: none;"></div>
 
 
-                <!-- =================================================
-                     ADMIN ACCESS & SHEET LINKS
-                ================================================== -->
-
-                <div class="events-admin-links">
-
-                    <a href="admin-events.html" class="admin-portal-btn">
-                        <i class="fa-solid fa-shield-halved"></i> Events Admin Access
-                    </a>
-
-                    <a
-                        href="https://docs.google.com/spreadsheets/d/1CSlzKRnWN2CtiKCHTJUowHMF13_MdQBHNAUml7ouAvI/edit?gid=0#gid=0"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="sheet-access-btn"
-                    >
-                        <i class="fa-solid fa-table"></i> View Connected Google Sheet
-                    </a>
-
-                </div>
-
-
             </main>
 
 
@@ -422,12 +400,12 @@
                     </div>
                 </div>
 
-                <!-- ROUTING & CONNECTED SHEET NOTICE -->
+                <!-- ROUTING NOTICE -->
                 <div class="reg-routing-notice">
                     <i class="fa-solid fa-circle-info"></i>
                     <div>
                         <strong>Administrative Routing Notice:</strong>
-                        <p>All submitted responses are delivered directly to <strong>nextgenlab1234@gmail.com</strong> and logged in the connected Google Sheet.</p>
+                        <p>All submitted responses are delivered directly to <strong>nextgenlab1234@gmail.com</strong>.</p>
                     </div>
                 </div>
 
@@ -578,16 +556,6 @@
 
                 <div class="reg-success-actions">
                     <a
-                        href="https://docs.google.com/spreadsheets/d/1CSlzKRnWN2CtiKCHTJUowHMF13_MdQBHNAUml7ouAvI/edit?gid=0#gid=0"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="reg-action-btn sheet-btn"
-                        id="receiptSheetBtn"
-                    >
-                        <i class="fa-solid fa-table"></i> View Connected Google Sheet
-                    </a>
-
-                    <a
                         href="#"
                         class="reg-action-btn email-btn"
                         id="receiptMailtoBtn"
@@ -605,40 +573,45 @@
         </div>
 
     </div>
-   </header>
-<div class="page-layout">
 
-        <div class="main-content">
-    <div class="calendar-container">
+    <section class="calendar-section" style="max-width: 1400px; margin: 0 auto 60px; padding: 0 50px; scroll-margin-top: 100px; display: flex; flex-direction: column; align-items: center;">
+        <div class="calendar-container">
 
-        <div class="calendar-header">
-            <button id="prev">←</button>
+            <div class="calendar-header">
+                <button id="prev" type="button">←</button>
 
-            <h2 id="month-year"></h2>
+                <h2 id="month-year"></h2>
 
-            <button id="next">→</button>
+                <button id="next" type="button">→</button>
+            </div>
+
+            <div class="weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <!-- Dates -->
+            <div id="days" class="days"></div>
+
+            <!-- Event information -->
+            <div id="event-info" class="event-info">
+                <p>Select a date to see event information.</p>
+            </div>
         </div>
+    </section>
 
-        <div class="weekdays">
-            <div>Sun</div>
-            <div>Mon</div>
-            <div>Tue</div>
-            <div>Wed</div>
-            <div>Thu</div>
-            <div>Fri</div>
-            <div>Sat</div>
-        </div>
-
-        <!-- Dates -->
-        <div id="days" class="days"></div>
-
-        <!-- Event information -->
-        <div id="event-info" class="event-info">
-            <p>Select a date to see event information.</p>
-        </div>
- <br>
- <a href="login.html" class="nav-button">Add Events/Edit Events</a>
-    </div>
+    <!-- ADMINISTRATION -->
+    <section class="admin-access">
+        <h3>Website Administration</h3>
+        <a href="admin-events.html" class="admin-button">Admin Access</a>
+        <br>
+        <a href="login.html" class="admin-button">Add Events / Edit Calendar Events</a>
+    </section>
 <!-- =====================================================
      FOOTER
 ===================================================== -->
@@ -742,7 +715,7 @@ Jodhpur – 342037, Rajasthan, India
          EVENTS JAVASCRIPT
     ====================================================== -->
 
-    <script src="events.js"></script>
+    <script type="module" src="events.js"></script>
 
 
 </body>

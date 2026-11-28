@@ -7,11 +7,11 @@ import {
 
 
 // =====================================================
-// LAB ACHIEVEMENTS ADMIN
+// LECTURES ADMIN
 // =====================================================
 
 console.log(
-    "ACHIEVEMENTS FIREBASE PROJECT:",
+    "LECTURES FIREBASE PROJECT:",
     auth.app.options.projectId
 );
 
@@ -26,6 +26,12 @@ const loginButton =
 const message =
     document.getElementById("message");
 
+const emailInput =
+    document.getElementById("email");
+
+const passwordInput =
+    document.getElementById("password");
+
 
 // =====================================================
 // ADMIN EMAILS
@@ -38,11 +44,10 @@ const ADMIN_EMAILS = [
 
 
 // =====================================================
-// LAB ACHIEVEMENTS GOOGLE SHEET
+// LECTURES EDITABLE GOOGLE SHEET
 // =====================================================
 
-const ACHIEVEMENTS_SHEET_URL =
-    "https://docs.google.com/spreadsheets/d/1Sket6UKE6VOuClrbq0UfgYJNlpkDqsX6C-CtE09OvGY/edit?gid=0#gid=0";
+const LECTURES_SHEET_URL = "https://docs.google.com/spreadsheets/d/1ueaSx37QqL3lmHIc4LWwJdU1aPocIHyp_0ckXplurCU/edit?gid=0#gid=0";
 
 
 // =====================================================
@@ -115,7 +120,7 @@ loginButton.addEventListener(
 
 
             console.log(
-                "Lab Achievements admin login:",
+                "Lectures admin login:",
                 loggedInEmail
             );
 
@@ -139,7 +144,7 @@ loginButton.addEventListener(
             if (!isAdmin) {
 
                 message.textContent =
-                    "You are not authorized as a Lab Achievements admin.";
+                    "You are not authorized as a Lectures admin.";
 
                 message.style.color =
                     "red";
@@ -155,8 +160,16 @@ loginButton.addEventListener(
             // SUCCESS
             // -------------------------------------------------
 
+            if (!LECTURES_SHEET_URL) {
+                message.textContent =
+                    "Lectures Google Sheet URL is not configured yet in admin-lectures.js.";
+                message.style.color = "red";
+                loginButton.disabled = false;
+                return;
+            }
+
             message.textContent =
-                "Login successful! Opening Lab Achievements sheet...";
+                "Login successful! Opening Lectures sheet...";
 
             message.style.color =
                 "green";
@@ -170,7 +183,7 @@ loginButton.addEventListener(
                 function () {
 
                     window.location.href =
-                        ACHIEVEMENTS_SHEET_URL;
+                        LECTURES_SHEET_URL;
 
                 },
                 700
@@ -180,7 +193,7 @@ loginButton.addEventListener(
         } catch (error) {
 
             console.error(
-                "Lab Achievements login error:",
+                "Lectures login error:",
                 error.code,
                 error.message
             );
