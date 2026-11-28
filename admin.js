@@ -1,4 +1,5 @@
 import { auth } from "./firebase.js";
+import { GOOGLE_SHEET_API } from "./member-api.js";
 
 import {
     signInWithEmailAndPassword,
@@ -15,12 +16,6 @@ const ADMIN_EMAILS = [
      "bhivraj.iitd@gmail.com",
     "nextgenlab1234@gmail.com"
 ];
-
-const GOOGLE_SHEET_API =
-    "https://script.google.com/macros/s/AKfycbz89GhOCt2J-EJ59n29JTttKq0IB7t2weWpC0rjxGULq8NtLp8zecN3nlm05LCQXKa_pg/exec";
-
-const PROFILE_APPROVALS_STORAGE_KEY = "birdlab_member_approvals";
-
 
 // ========================================
 // ELEMENTS
@@ -178,6 +173,9 @@ function resolvePhotoURL(rawUrl) {
     if (driveId) {
         return `https://lh3.googleusercontent.com/d/${encodeURIComponent(driveId)}=w400`;
     }
+    if (/^data:image\/(?:png|jpe?g|gif|webp);base64,/i.test(rawUrl)) {
+        return rawUrl;
+    }
     return /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
 }
 
@@ -189,42 +187,6 @@ function normalizeExternalURL(rawUrl) {
         return "https://" + trimmed;
     }
     return "";
-}
-
-
-function getProfileDecisionKey(profile) {
-    const timestamp = getField(profile, ["Timestamp"]);
-    const name = getField(profile, ["Full Name", "Name"]).toLowerCase();
-    const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]).toLowerCase();
-    const row = profile && profile._row !== undefined ? String(profile._row) : "";
-    return [timestamp || row, name, email].join("|");
-}
-
-function loadProfileApprovals() {
-    try {
-        const raw = localStorage.getItem(PROFILE_APPROVALS_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (error) {
-        return {};
-    }
-}
-
-function saveProfileApproval(key, status) {
-    const approvals = loadProfileApprovals();
-    approvals[key] = {
-        status,
-        updatedAt: new Date().toISOString()
-    };
-    localStorage.setItem(PROFILE_APPROVALS_STORAGE_KEY, JSON.stringify(approvals));
-}
-
-function clearProfileApproval(key) {
-    const approvals = loadProfileApprovals();
-    if (key in approvals) {
-        delete approvals[key];
-        localStorage.setItem(PROFILE_APPROVALS_STORAGE_KEY, JSON.stringify(approvals));
-    }
 }
 
 
@@ -252,18 +214,13 @@ async function loadPendingProfiles() {
                 ? result.profiles
                 : (Array.isArray(result?.data) ? result.data : []));
 
-        const localApprovals = loadProfileApprovals();
-
         const profiles = allRows.filter((profile) => {
             const name = getField(profile, ["Full Name", "Name"]);
             const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]);
             if (!name && !email) return false;
 
             const sheetStatus = getField(profile, ["Status"]).toLowerCase();
-            const localStatus = (localApprovals[getProfileDecisionKey(profile)]?.status || "").toLowerCase();
-            const effectiveStatus = localStatus || sheetStatus;
-
-            return effectiveStatus === "" || effectiveStatus === "pending";
+            return sheetStatus === "" || sheetStatus === "pending";
         });
 
         pendingProfiles.innerHTML = "";
@@ -410,18 +367,16 @@ function createPendingCard(profile) {
 
     const approveBtn = card.querySelector(".approve-button");
     const deleteBtn = card.querySelector(".delete-button");
-    const decisionKey = getProfileDecisionKey(profile);
-
     // ACCEPT
 
     approveBtn.addEventListener("click", () => {
-        updateProfile(profile._row, "approve", decisionKey, approveBtn, deleteBtn);
+        updateProfile(profile._row, "approve", approveBtn, deleteBtn);
     });
 
     // REJECT
 
     deleteBtn.addEventListener("click", () => {
-        updateProfile(profile._row, "delete", decisionKey, approveBtn, deleteBtn);
+        updateProfile(profile._row, "delete", approveBtn, deleteBtn);
     });
 
     pendingProfiles.appendChild(card);
@@ -432,7 +387,7 @@ function createPendingCard(profile) {
 // ACCEPT / REJECT
 // ========================================
 
-async function updateProfile(row, action, decisionKey, approveBtn, deleteBtn) {
+async function updateProfile(row, action, approveBtn, deleteBtn) {
     const user = auth.currentUser;
 
     if (!isAdmin(user)) {
@@ -458,10 +413,8 @@ async function updateProfile(row, action, decisionKey, approveBtn, deleteBtn) {
     if (approveBtn) approveBtn.disabled = true;
     if (deleteBtn) deleteBtn.disabled = true;
 
-    const targetStatus = action === "approve" ? "approved" : "rejected";
-    let remoteError = "";
-
     try {
+        const idToken = await user.getIdToken();
         const response = await fetch(
             GOOGLE_SHEET_API,
             {
@@ -473,7 +426,7 @@ async function updateProfile(row, action, decisionKey, approveBtn, deleteBtn) {
                 },
 
                 body: JSON.stringify({
-                    email: user.email,
+                    idToken,
                     row: row,
                     action: action
                 })
@@ -486,35 +439,23 @@ async function updateProfile(row, action, decisionKey, approveBtn, deleteBtn) {
 
         const result = await response.json();
 
-        if (result && result.success) {
-            clearProfileApproval(decisionKey);
-            alert(
-                action === "approve"
-                    ? "Profile accepted! It will now appear on the People page."
-                    : "Profile rejected!"
+        if (!result || !result.success) {
+            throw new Error(
+                (result && (result.error || result.message)) ||
+                "The spreadsheet did not confirm the update."
             );
-            loadPendingProfiles();
-            return;
         }
 
-        remoteError =
-            (result && (result.error || result.message)) ||
-            "Google Sheet update not authorized.";
+        alert(action === "approve"
+            ? "Profile accepted and saved."
+            : "Profile rejected and saved.");
+        loadPendingProfiles();
     } catch (error) {
         console.error(error);
-        remoteError = error && error.message ? error.message : "Network error.";
+        alert(`Could not save this decision: ${error.message || "Network error."}`);
+        if (approveBtn) approveBtn.disabled = false;
+        if (deleteBtn) deleteBtn.disabled = false;
     }
-
-    // Fallback: persist approval/rejection in localStorage when Apps Script rejects/fails
-    saveProfileApproval(decisionKey, targetStatus);
-
-    alert(
-        action === "approve"
-            ? `Profile accepted! It will now appear on the People page.\n(Saved locally in this browser; Google Sheet returned: ${remoteError})`
-            : `Profile rejected! It will stay hidden from the People page.\n(Saved locally in this browser; Google Sheet returned: ${remoteError})`
-    );
-
-    loadPendingProfiles();
 }
 
 

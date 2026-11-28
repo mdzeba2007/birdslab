@@ -2,31 +2,10 @@
 // BIRD LAB — GOOGLE SHEETS MEMBER DIRECTORY
 // =========================================================
 
-const GOOGLE_SHEET_API =
-    "https://script.google.com/macros/s/AKfycbx5XnFAMF0Sp0M5SXYA1v3RPFGt4XyJgwneAQFSXG2d_93pNRWWhxWs5zH00VA7ewTmpA/exec";
+import { GOOGLE_SHEET_API } from "./member-api.js";
 
 const FEATURED_PROFILE_API =
     "https://script.google.com/macros/s/AKfycbwh4xozTzLUqwshZFRgIgFmPSUdPFORKv6A_TID9G9Akkbt4KC_AHWgzEY6K1v9g0uw/exec";
-
-const PROFILE_APPROVALS_STORAGE_KEY = "birdlab_member_approvals";
-
-function getProfileDecisionKey(profile) {
-    const timestamp = getField(profile, ["Timestamp"]);
-    const name = getField(profile, ["Full Name", "Name"]).toLowerCase();
-    const email = getField(profile, ["Email ID(Institute)", "Email ID", "Email"]).toLowerCase();
-    const row = profile && profile._row !== undefined ? String(profile._row) : "";
-    return [timestamp || row, name, email].join("|");
-}
-
-function loadProfileApprovals() {
-    try {
-        const raw = localStorage.getItem(PROFILE_APPROVALS_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (error) {
-        return {};
-    }
-}
 
 
 // =========================================================
@@ -447,11 +426,7 @@ async function loadGoogleProfiles() {
         );
 
 
-        // Only display explicitly approved profiles with a valid name.
-        // New Google Form submissions arrive with a blank Status and must wait
-        // for admin approval via admin.html before appearing on index.html.
-
-        const localApprovals = loadProfileApprovals();
+        // Only display profiles whose status was saved in the shared sheet.
 
         profiles = profiles.filter(profile => {
 
@@ -464,15 +439,9 @@ async function loadGoogleProfiles() {
                 "Status"
             ]).toLowerCase();
 
-            const localStatus = (
-                localApprovals[getProfileDecisionKey(profile)]?.status || ""
-            ).toLowerCase();
-
-            const effectiveStatus = localStatus || sheetStatus;
-
             return (
                 Boolean(name) &&
-                (effectiveStatus === "approved" || effectiveStatus === "accepted")
+                (sheetStatus === "approved" || sheetStatus === "accepted")
             );
 
         });
@@ -1026,12 +995,5 @@ document.addEventListener("DOMContentLoaded", () => {
         loadGoogleProfiles();
 
     }, 30000);
-
-    // Sync immediately if an admin approves/rejects in another tab
-    window.addEventListener("storage", (event) => {
-        if (event.key === PROFILE_APPROVALS_STORAGE_KEY) {
-            loadGoogleProfiles();
-        }
-    });
 
 });
