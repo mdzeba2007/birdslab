@@ -121,24 +121,45 @@ body {
     html body .navbar {
         left: 200px !important;
         right: 12px !important;
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
         gap: 6px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    html body .page-layout .navbar::-webkit-scrollbar,
+    html body .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     html body .page-layout .navbar .nav-button,
     html body .navbar .nav-button {
         font-size: 12px !important;
         padding: 7px 8px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     /* Home page navbar */
     body.home-page .navbar {
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
         gap: 10px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    body.home-page .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     body.home-page .navbar .nav-button {
         font-size: 12px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     /* Research page grid */
@@ -173,34 +194,56 @@ body {
         margin: 0 auto !important;
     }
 
-    /* Navbar — squeeze beside smaller logo */
+    /* Navbar — single scrollable row on tablet */
     html body .page-layout .navbar,
     html body .navbar {
         left: 160px !important;
-        right: 10px !important;
+        right: 0 !important;
         padding: 7px 8px !important;
         gap: 5px !important;
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    html body .page-layout .navbar::-webkit-scrollbar,
+    html body .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     html body .page-layout .navbar .nav-button,
     html body .navbar .nav-button {
         font-size: 11px !important;
         padding: 6px 7px !important;
-        flex: 0 1 auto !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     /* Home page navbar */
     body.home-page .navbar {
         right: 10px !important;
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
         gap: 8px !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    body.home-page .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     body.home-page .navbar .nav-button {
         font-size: 11px !important;
         padding: 5px 8px !important;
         letter-spacing: 1px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     /* Main content */
@@ -313,48 +356,72 @@ body {
         letter-spacing: 1px !important;
     }
 
-    /* ----- NAVBAR mobile: drop below logo ----- */
+    /* ----- NAVBAR mobile: single scrollable row at top ----- */
     html body .page-layout .navbar,
     html body .navbar {
         position: fixed !important;
         top: 60px !important;
-        left: 8px !important;
-        right: 8px !important;
-        padding: 8px !important;
-        gap: 5px !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        border-radius: 12px !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 0 !important;
+        scrollbar-width: none !important;         /* Firefox */
+        -ms-overflow-style: none !important;       /* IE/Edge */
+    }
+
+    /* Hide scrollbar on Webkit (Chrome/Safari) */
+    html body .page-layout .navbar::-webkit-scrollbar,
+    html body .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     html body .page-layout .navbar .nav-button,
     html body .navbar .nav-button {
         font-size: 11px !important;
-        padding: 6px 8px !important;
-        flex: 0 1 auto !important;
+        padding: 6px 10px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
-    /* Home page navbar */
+    /* Home page navbar — also single scrollable row */
     body.home-page .navbar {
         position: absolute !important;
         top: auto !important;
-        left: 10px !important;
-        right: 10px !important;
-        bottom: 20px !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
         gap: 6px !important;
         background: rgba(0, 0, 0, 0.5) !important;
         backdrop-filter: blur(10px) !important;
         -webkit-backdrop-filter: blur(10px) !important;
-        border-radius: 12px !important;
-        padding: 10px !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 0 !important;
+        padding: 8px 10px !important;
+        border: none !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    body.home-page .navbar::-webkit-scrollbar {
+        display: none;
     }
 
     body.home-page .navbar .nav-button {
         font-size: 11px !important;
-        padding: 5px 8px !important;
+        padding: 5px 10px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
         letter-spacing: 0.5px !important;
     }
 
@@ -717,12 +784,16 @@ body {
     html body .page-layout .navbar .nav-button,
     html body .navbar .nav-button {
         font-size: 10px !important;
-        padding: 5px 6px !important;
+        padding: 5px 8px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     body.home-page .navbar .nav-button {
         font-size: 10px !important;
-        padding: 4px 6px !important;
+        padding: 4px 8px !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
     }
 
     /* Profile */
