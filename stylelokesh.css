@@ -966,17 +966,19 @@ main button:hover {
 ========================================================= */
 
 .footer-content {
-    width: 900px;
+    width: 100%;
 
-    max-width: 90%;
+    max-width: 100%;
 
     display: grid;
 
     grid-template-columns: 1fr 1fr;
 
-    column-gap: 100px;
+    column-gap: 60px;
 
     align-items: start;
+
+    padding: 0 40px;
 }
 
 

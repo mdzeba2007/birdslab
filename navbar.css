@@ -263,14 +263,15 @@ html body .site-header .brand-text {
 }
 
 .footer-content {
-    width: 900px;
-    max-width: 90%;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
     background: transparent;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 100px;
+    gap: 60px;
     align-items: start;
+    padding: 0 40px;
 }
 
 .footer-left {
