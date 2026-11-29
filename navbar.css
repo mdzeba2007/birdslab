@@ -260,6 +260,7 @@ html body .site-header .brand-text {
     padding: 70px 20px;
     margin-top: 0;
     clear: none;
+    box-sizing: border-box;
 }
 
 .footer-content {
