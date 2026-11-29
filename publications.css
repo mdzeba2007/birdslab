@@ -789,21 +789,7 @@ html, body {
     padding-right: 0;
   }
 
-  /* Responsive navbar for smaller screens */
-  .navbar {
-    top: 68px !important;
-    left: 15px !important;
-    right: 15px !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    padding: 8px 10px !important;
-  }
-  .navbar .nav-button {
-    flex: 0 1 auto !important;
-    padding: 7px 10px !important;
-    font-size: 12px !important;
-  }
+  /* navbar handled by responsive.css */
   .publications-section {
     padding-top: 140px !important;
   }

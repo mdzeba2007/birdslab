@@ -1412,30 +1412,9 @@ body {
     border-color: #4289d0 !important;
     transform: translateY(-1px);
 }
-/* Tablet and mobile */
-@media (max-width: 1100px) {
-    body .navbar {
-        left: 180px !important;
-        right: 8px !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-    }
-}
+/* Tablet and mobile navbar — handled by responsive.css */
 
 @media (max-width: 700px) {
-    body .navbar {
-        top: 75px !important;
-        left: 8px !important;
-        right: 8px !important;
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-    }
-
-    body .navbar .nav-button {
-        padding: 7px 9px !important;
-        font-size: 12px !important;
-    }
-
     body .header {
         padding-top: 150px !important;
     }

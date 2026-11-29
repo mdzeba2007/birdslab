@@ -736,26 +736,7 @@ body {
         letter-spacing: 2px;
     }
 
-    /* Navbar goes below the logo */
-    body .navbar {
-        top: 75px !important;
-        left: 10px !important;
-        right: 10px !important;
-
-        height: auto !important;
-
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-
-        gap: 7px !important;
-    }
-
-    body .navbar .nav-button {
-        flex: 0 1 auto !important;
-
-        padding: 9px 12px !important;
-        font-size: 13px !important;
-    }
+    /* Navbar — handled by responsive.css */
 
     .page-header {
         padding-top: 175px;

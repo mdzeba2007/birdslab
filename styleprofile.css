@@ -741,20 +741,7 @@ header p {
         padding: 135px 22px 28px;
     }
 
-    .page-layout .navbar,
-    .navbar {
-        left: 190px !important;
-        right: 10px !important;
-
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        gap: 7px !important;
-    }
-
-    .page-layout .navbar .nav-button,
-    .navbar .nav-button {
-        flex: 0 1 auto !important;
-    }
+    /* navbar handled by responsive.css */
 
     .featured-profile {
         grid-template-columns:
@@ -801,26 +788,7 @@ header p {
         padding: 6px 9px;
     }
 
-    .brand-logo {
-        width: 42px;
-        height: 42px;
-    }
-
-    .page-layout .navbar,
-    .navbar {
-        top: 10px !important;
-        left: 150px !important;
-        right: 10px !important;
-
-        padding: 7px !important;
-        gap: 6px !important;
-    }
-
-    .page-layout .navbar .nav-button,
-    .navbar .nav-button {
-        padding: 7px 9px !important;
-        font-size: 12px !important;
-    }
+    /* navbar positioning handled by responsive.css */
 
     .main-content,
     .member-content {
@@ -881,38 +849,8 @@ header p {
     }
 }
 
-/* ---------- RESPONSIVE: MOBILE ---------- */
+/* ---------- RESPONSIVE: MOBILE — handled by responsive.css ---------- */
 @media (max-width: 600px) {
-    .site-header {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin: 8px 0 12px 8px;
-    }
-
-    .page-layout .navbar,
-    .navbar {
-        position: relative !important;
-
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-
-        width: calc(100% - 16px) !important;
-        margin: 0 8px !important;
-
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        border-radius: 12px;
-    }
-
-    .page-layout .navbar .nav-button,
-    .navbar .nav-button {
-        flex: 0 1 auto !important;
-        padding: 7px 9px !important;
-        font-size: 12px !important;
-    }
-
     .main-content,
     .member-content {
         padding: 28px 12px 20px;

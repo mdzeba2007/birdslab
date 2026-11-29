@@ -127,88 +127,21 @@ html body .navbar .nav-button.active:hover {
    TABLETS AND SMALL LAPTOPS
 ========================================================= */
 
-@media (max-width: 1200px) {
-
-    html body .page-layout .navbar,
-    html body .navbar {
-        left: 256px !important;
-        right: 12px !important;
-
-        gap: 6px !important;
-        padding: 7px !important;
-
-        flex-wrap: wrap !important;
-    }
-
-    html body .page-layout .navbar .nav-button,
-    html body .navbar .nav-button {
-        flex: 0 1 auto !important;
-        padding: 8px 9px !important;
-        font-size: 12px !important;
-    }
-}
+/* Desktop/tablet navbar — handled by responsive.css */
 
 
 /* =========================================================
    TABLETS
 ========================================================= */
 
-@media (max-width: 800px) {
-
-    html body .page-layout .navbar,
-    html body .navbar {
-        top: 10px !important;
-        left: 256px !important;
-        right: 10px !important;
-
-        padding: 7px !important;
-        gap: 6px !important;
-
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-    }
-
-    html body .page-layout .navbar .nav-button,
-    html body .navbar .nav-button {
-        padding: 7px 9px !important;
-        font-size: 12px !important;
-    }
-}
+/* Tablet navbar — handled by responsive.css */
 
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
-@media (max-width: 600px) {
-
-    html body .page-layout .navbar,
-    html body .navbar {
-        position: relative !important;
-
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-
-        width: calc(100% - 16px) !important;
-
-        margin: 74px 8px 8px !important;
-        padding: 8px !important;
-
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-
-        border-radius: 12px !important;
-    }
-
-    html body .page-layout .navbar .nav-button,
-    html body .navbar .nav-button {
-        flex: 0 1 auto !important;
-
-        padding: 7px 9px !important;
-        font-size: 12px !important;
-    }
-}
+/* Mobile navbar — handled by responsive.css */
 
 /* =====================================================
    FORCE BIRDLAB LOGO TO TOP-LEFT CORNER (FIXED SIZE)
