@@ -7,8 +7,8 @@
     background: linear-gradient(135deg, #3a4155, #657cda);
     color: white;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: flex-start;
     padding: 70px 20px;
     margin-top: 0;
     clear: none;
