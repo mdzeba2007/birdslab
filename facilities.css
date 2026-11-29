@@ -26,10 +26,12 @@ body {
     margin: 0 auto;
 }
 
+/* =========================================================
+   SITE HEADER
+========================================================= */
 
 .site-header {
     position: fixed !important;
-
     top: 0 !important;
     left: 0 !important;
     right: auto !important;
@@ -51,13 +53,10 @@ body {
     align-items: center !important;
 
     padding: 8px 12px !important;
-
     gap: 8px;
 
     background: #17446C;
-
     text-decoration: none;
-
     border-radius: 0 0 12px 0;
 }
 
@@ -69,7 +68,6 @@ body {
     padding: 0 !important;
 
     display: block !important;
-
     object-fit: contain;
 }
 
@@ -78,21 +76,18 @@ body {
     padding: 0 !important;
 
     color: #f5f6f8;
-
     font-size: 32px;
     font-weight: 700;
-
     letter-spacing: 3px;
 }
+
 /* =========================================================
    PAGE HEADER
 ========================================================= */
 
 .page-header {
     width: 100%;
-
     padding: 115px 20px 40px;
-
     text-align: center;
 
     background: linear-gradient(
@@ -108,9 +103,7 @@ body {
 .page-header h1 {
     font-size: 46px;
     font-weight: 700;
-
     color: #234b6d;
-
     margin-bottom: 12px;
 }
 
@@ -120,9 +113,8 @@ body {
     line-height: 1.6;
 }
 
-
 /* =========================================================
-   GENERAL PAGE HEADER - OTHER PAGES
+   GENERAL PAGE HEADER
 ========================================================= */
 
 .header {
@@ -130,10 +122,8 @@ body {
     text-align: center;
 }
 
-
 /* =========================================================
    MAIN PAGE LAYOUT
-   No unnecessary right-side reserved space
 ========================================================= */
 
 .page-layout {
@@ -162,16 +152,13 @@ body {
     margin: 0;
 }
 
-
 /* =========================================================
    MACHINE SECTION
 ========================================================= */
 
 .machine-section {
     width: 100%;
-
     padding: 65px 0 100px;
-
     background: #ffffff;
 }
 
@@ -179,7 +166,6 @@ body {
     width: 100%;
     padding-right: 0;
 }
-
 
 /* =========================================================
    MACHINE SECTION CONTAINER
@@ -194,10 +180,8 @@ body {
     padding: 0;
 }
 
-
 /* =========================================================
    MACHINE GRID
-   Equal-width cards and balanced outer spacing
 ========================================================= */
 
 .machine-grid,
@@ -205,7 +189,6 @@ body {
     width: 100%;
 
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     column-gap: 30px;
@@ -214,7 +197,6 @@ body {
     margin: 0;
     padding: 0;
 }
-
 
 /* =========================================================
    MACHINE CARD
@@ -236,8 +218,7 @@ body {
     border: 1px solid #cbdfe8;
     border-radius: 25px;
 
-    box-shadow:
-        0 10px 28px rgba(70, 120, 145, 0.10);
+    box-shadow: 0 10px 28px rgba(70, 120, 145, 0.10);
 
     transition:
         transform 0.3s ease,
@@ -247,13 +228,10 @@ body {
 
 .machine-card:hover {
     transform: translateY(-5px);
-
     border-color: #9bcddd;
 
-    box-shadow:
-        0 18px 40px rgba(60, 130, 160, 0.16);
+    box-shadow: 0 18px 40px rgba(60, 130, 160, 0.16);
 }
-
 
 /* =========================================================
    MACHINE IMAGE
@@ -262,9 +240,7 @@ body {
 .machine-image {
     width: 100%;
     height: 300px;
-
     overflow: hidden;
-
     background: #ffffff;
 }
 
@@ -278,14 +254,12 @@ body {
     object-position: center;
 
     background: #ffffff;
-
     transition: transform 0.3s ease;
 }
 
 .machine-card:hover .machine-image img {
     transform: scale(1.03);
 }
-
 
 /* =========================================================
    MACHINE CONTENT
@@ -298,14 +272,10 @@ body {
 .machine-content h2 {
     font-size: 27px;
     line-height: 1.3;
-
     color: #1f4264;
-
     margin-bottom: 18px;
-
     overflow-wrap: anywhere;
 }
-
 
 /* =========================================================
    CATEGORY BADGE
@@ -326,11 +296,9 @@ body {
     );
 
     color: #ffffff;
-
     font-size: 14px;
     font-weight: 700;
 }
-
 
 /* =========================================================
    CARD DESCRIPTION
@@ -338,15 +306,12 @@ body {
 
 .machine-content > p {
     color: #5c7488;
-
     font-size: 17px;
     line-height: 1.65;
 
     min-height: 112px;
-
     margin-bottom: 22px;
 }
-
 
 /* =========================================================
    SHOW MORE BUTTON
@@ -354,14 +319,12 @@ body {
 
 .show-more {
     width: 100%;
-
     padding: 13px 20px;
 
     border: 1.5px solid #4e83df;
     border-radius: 30px;
 
     background: rgba(255, 255, 255, 0.65);
-
     color: #3564aa;
 
     font-size: 17px;
@@ -378,10 +341,8 @@ body {
 .show-more:hover {
     background: #4e83df;
     color: #ffffff;
-
     transform: translateY(-2px);
 }
-
 
 /* =========================================================
    HIDDEN INLINE DETAILS
@@ -390,7 +351,6 @@ body {
 .machine-details-content {
     display: none;
 }
-
 
 /* =========================================================
    DETAILS OVERLAY
@@ -405,7 +365,6 @@ body {
     height: 100dvh;
 
     z-index: 200000;
-
     display: none;
 
     align-items: flex-start;
@@ -423,7 +382,6 @@ body {
     display: flex;
 }
 
-
 /* =========================================================
    DETAILS MODAL
 ========================================================= */
@@ -438,21 +396,16 @@ body {
     height: calc(100dvh - 50px);
 
     display: grid;
-
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
     overflow: hidden;
-
     border-radius: 20px;
 
     background: #ffffff;
-
     border: 1px solid #dce8ee;
 
-    box-shadow:
-        0 15px 45px rgba(60, 100, 120, 0.15);
+    box-shadow: 0 15px 45px rgba(60, 100, 120, 0.15);
 }
-
 
 /* =========================================================
    DETAILS LEFT IMAGE AREA
@@ -465,12 +418,10 @@ body {
     padding: 25px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     background: #ffffff;
-
     overflow: hidden;
 }
 
@@ -487,10 +438,8 @@ body {
     object-position: center;
 
     background: #ffffff;
-
     border-radius: 15px;
 }
-
 
 /* =========================================================
    DETAILS RIGHT CONTENT
@@ -500,7 +449,7 @@ body {
     width: 100%;
     height: 100%;
 
-    padding: 45px 45px;
+    padding: 45px;
 
     background: linear-gradient(
         135deg,
@@ -511,7 +460,6 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
 }
-
 
 /* =========================================================
    DETAILS SCROLLBAR
@@ -535,7 +483,6 @@ body {
     background: #6fa7bb;
 }
 
-
 /* =========================================================
    DETAILS TITLE
 ========================================================= */
@@ -549,7 +496,6 @@ body {
     margin-bottom: 20px;
     padding-right: 60px;
 }
-
 
 /* =========================================================
    DETAILS CATEGORY
@@ -570,11 +516,9 @@ body {
     );
 
     color: #ffffff;
-
     font-size: 16px;
     font-weight: 700;
 }
-
 
 /* =========================================================
    SPECIFICATIONS HEADING
@@ -582,7 +526,6 @@ body {
 
 .details-content h2 {
     color: #00bcca;
-
     font-size: 30px;
 
     padding-bottom: 15px;
@@ -591,7 +534,6 @@ body {
     border-bottom: 2px solid #b7dce3;
 }
 
-
 /* =========================================================
    SPECIFICATIONS LIST
 ========================================================= */
@@ -599,12 +541,9 @@ body {
 .specifications {
     display: flex;
     flex-direction: column;
-
     gap: 15px;
-
     padding-bottom: 35px;
 }
-
 
 /* =========================================================
    SPECIFICATION BOX
@@ -617,11 +556,9 @@ body {
     padding: 18px 20px;
 
     display: grid;
-
     grid-template-columns: minmax(150px, 250px) minmax(0, 1fr);
 
     align-items: center;
-
     gap: 20px;
 
     background: linear-gradient(
@@ -633,10 +570,8 @@ body {
     border-left: 3px solid #00dce9;
     border-radius: 10px;
 
-    box-shadow:
-        0 4px 12px rgba(70, 120, 145, 0.06);
+    box-shadow: 0 4px 12px rgba(70, 120, 145, 0.06);
 }
-
 
 /* =========================================================
    SPECIFICATION LABEL
@@ -644,11 +579,9 @@ body {
 
 .spec-label {
     color: #65727d;
-
     font-size: 17px;
     font-weight: 700;
 }
-
 
 /* =========================================================
    SPECIFICATION VALUE
@@ -656,13 +589,10 @@ body {
 
 .spec-value {
     color: #263f53;
-
     font-size: 17px;
     line-height: 1.5;
-
     overflow-wrap: anywhere;
 }
-
 
 /* =========================================================
    CLOSE BUTTON
@@ -680,7 +610,6 @@ body {
     height: 50px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
@@ -691,7 +620,6 @@ body {
     color: #52616d;
 
     font-size: 32px;
-
     cursor: pointer;
 
     transition:
@@ -703,10 +631,8 @@ body {
 .close-button:hover {
     background: #eaf6fa;
     color: #168ca0;
-
     transform: rotate(90deg);
 }
-
 
 /* =========================================================
    TABLET
@@ -714,7 +640,6 @@ body {
 
 @media (max-width: 1150px) {
 
-    /* Logo remains on its own row */
     .site-header {
         width: 100% !important;
         height: 65px !important;
@@ -735,8 +660,6 @@ body {
         font-size: 27px;
         letter-spacing: 2px;
     }
-
-    /* Navbar — handled by responsive.css */
 
     .page-header {
         padding-top: 175px;
@@ -765,7 +688,6 @@ body {
         gap: 12px;
     }
 }
-
 
 /* =========================================================
    MOBILE
@@ -818,7 +740,6 @@ body {
         font-size: 16px;
     }
 
-    /* Navbar buttons wrap instead of overlapping */
     body .navbar {
         top: 75px !important;
         left: 8px !important;
@@ -832,7 +753,6 @@ body {
 
     body .navbar .nav-button {
         flex: 0 1 auto !important;
-
         padding: 8px 10px !important;
         font-size: 12px !important;
     }
@@ -845,12 +765,10 @@ body {
     .details-modal {
         width: 100%;
         height: auto;
-
         min-height: 0;
 
         display: block;
         overflow: visible;
-
         border-radius: 16px;
     }
 
@@ -858,27 +776,22 @@ body {
         width: 100%;
         height: auto;
         min-height: 260px;
-
         padding: 15px;
     }
 
     .details-image img {
         width: 100%;
         height: auto;
-
         max-height: none;
-
         object-fit: contain;
     }
 
     .details-content {
         width: 100%;
         height: auto;
-
         max-height: none;
 
         overflow: visible;
-
         padding: 30px 22px;
     }
 
@@ -898,7 +811,6 @@ body {
     .spec-box {
         grid-template-columns: minmax(0, 1fr);
         gap: 6px;
-
         padding: 15px 17px;
     }
 
@@ -910,10 +822,8 @@ body {
     .close-button {
         width: 45px;
         height: 45px;
-
         top: 10px;
         right: 10px;
-
         font-size: 28px;
     }
 
@@ -921,7 +831,6 @@ body {
         padding: 0 0 20px;
     }
 }
-
 
 /* =========================================================
    VERY SMALL MOBILE
@@ -968,158 +877,247 @@ body {
     }
 }
 
-/* ================= FOOTER ================= */
+/* =========================================================
+   FOOTER
+========================================================= */
 
 .footer {
     width: 100%;
-    max-width: none;
-    min-height: 400px;
-    background: linear-gradient(135deg, #3a4155, #657cda);
-    color: white;
+    min-height: 577px;
+
+    background: linear-gradient(
+        110deg,
+        #3d4563 0%,
+        #6078cf 100%
+    );
+
+    color: #ffffff;
+
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 70px 20px;
-    margin-top: 0;
-    clear: none;
+    align-items: flex-start;
+
+    padding: 95px 9.2% 80px;
+    margin: 0;
+
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.5;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .footer-content {
     width: 100%;
-    max-width: 100%;
-    margin: 0;
-    background: transparent;
+    max-width: 1540px;
+
+    margin: 0 auto;
+    padding: 0;
+
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    grid-template-columns: minmax(0, 550px) minmax(0, 730px);
+
+    justify-content: space-between;
     align-items: start;
-    padding: 0 120px;
+    gap: 40px;
+
     box-sizing: border-box;
 }
 
+/* LEFT SECTION */
+
 .footer-left {
-    padding: 0;
+    width: 100%;
+    max-width: 550px;
 }
 
 .footer-left h2 {
-    margin: 0 0 20px;
-    font-size: 42px;
+    font-size: 52px;
     font-weight: 700;
-    color: white;
+    color: #ffffff;
+    margin: 0 0 30px;
+    line-height: 1.2;
 }
 
 .footer-left h2 span {
-    color: #00d9ff;
+    color: #00d9f5;
 }
 
 .footer-left p {
-    width: auto;
-    max-width: 400px;
-    margin: 0 0 20px;
-    font-size: 17px;
-    line-height: 1.7;
-    color: white;
-}
+    width: 100%;
+    max-width: 550px;
 
-.git-link {
-    display: inline-block;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: #ffffff;
     margin: 0 0 25px;
-    color: #00d9ff;
-    text-decoration: none;
-    font-size: 17px;
 }
 
-.git-link:hover {
-    color: white;
+.footer-left p:nth-of-type(2) {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
+
+/* SOCIAL LINKS */
 
 .social-links {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 24px;
+    margin-top: 25px;
 }
 
 .social {
-    width: 55px;
-    height: 55px;
-    border: 1px solid white;
-    border-radius: 10px;
+    width: 69px;
+    height: 69px;
+
     display: flex;
-    justify-content: center;
     align-items: center;
-    color: white;
+    justify-content: center;
+
+    border: 1px solid #ffffff;
+    border-radius: 13px;
+
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 600;
+
     text-decoration: none;
-    font-size: 22px;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .social:hover {
-    background: white;
-    color: #3a4155;
+    background: #ffffff;
+    color: #405078;
     transform: translateY(-4px);
 }
 
-.footer-right h2 {
-    margin: 0 0 30px;
-    font-size: 34px;
-    font-weight: 700;
-    color: white;
+/* RIGHT SECTION */
+
+.footer-right {
+    width: 100%;
+    max-width: 730px;
 }
 
+.footer-right h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 38px;
+    line-height: 1.2;
+}
+
+/* CONTACT DETAILS */
+
 .contact {
+    width: 100%;
+
     display: flex;
     align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 22px;
+    gap: 30px;
+
+    margin-bottom: 28px;
 }
 
 .contact span {
-    width: 30px;
+    width: 26px;
+    min-width: 26px;
+
     font-size: 22px;
-    text-align: initial;
+    text-align: center;
+    margin-top: 3px;
 }
 
 .contact p {
+    flex: 1;
+
+    font-size: 19px;
+    line-height: 1.7;
+
+    color: #ffffff;
     margin: 0;
-    font-size: 17px;
-    line-height: 1.5;
-    color: white;
 }
 
-@media (max-width: 900px) {
+/* FOOTER TABLET */
+
+@media (max-width: 1150px) {
+
+    .footer {
+        padding: 70px 6%;
+        min-height: auto;
+    }
+
     .footer-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 50px;
-        padding: 0 60px;
+    }
+
+    .footer-left h2 {
+        font-size: 42px;
+    }
+
+    .footer-right h2 {
+        font-size: 34px;
+    }
+
+    .footer-left p,
+    .contact p {
+        font-size: 17px;
     }
 }
+
+/* FOOTER MOBILE */
 
 @media (max-width: 650px) {
+
     .footer {
+        padding: 50px 25px;
         min-height: auto;
-        padding: 55px 20px;
     }
 
     .footer-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .footer-left,
+    .footer-right {
         width: 100%;
         max-width: 100%;
-        grid-template-columns: 1fr;
-        gap: 50px;
-        padding: 0 20px;
     }
 
     .footer-left h2 {
         font-size: 36px;
+        margin-bottom: 22px;
     }
 
     .footer-right h2 {
         font-size: 30px;
+        margin-bottom: 25px;
+    }
+
+    .footer-left p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .footer-left p:nth-of-type(2) {
+        font-size: 15px;
+    }
+
+    .contact p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .contact {
+        gap: 18px;
+        margin-bottom: 22px;
     }
 
     .social {
-        width: 48px;
-        height: 48px;
-        font-size: 19px;
+        width: 55px;
+        height: 55px;
+        font-size: 21px;
     }
 }
