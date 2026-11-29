@@ -74,7 +74,7 @@ body {
     }
 
     .footer-content {
-        max-width: 1200px !important;
+        max-width: 100% !important;
         width: 90% !important;
     }
 }
@@ -360,7 +360,7 @@ body {
     html body .page-layout .navbar,
     html body .navbar {
         position: fixed !important;
-        top: 60px !important;
+        top: 80px !important;
         left: 0 !important;
         right: 0 !important;
         padding: 6px 10px !important;
@@ -428,7 +428,7 @@ body {
     /* ----- MAIN CONTENT ----- */
     .main-content,
     .member-content {
-        padding: 125px 12px 20px !important;
+        padding: 140px 12px 20px !important;
     }
 
     .container {
