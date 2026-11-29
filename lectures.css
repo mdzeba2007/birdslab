@@ -679,82 +679,18 @@ body {
    FOOTER
 ========================================================= */
 
-.footer {
-  width: 100%;
-
-  margin-top: 30px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #123d5a,
-      #092a43
-    );
-
-  color: white;
-}
 
 
-.footer-content {
-  width: 100%;
-
-  max-width: 100%;
-
-  margin: 0 auto;
-
-  padding:
-    70px
-    50px;
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  column-gap: 100px;
-
-  align-items: start;
-}
 
 
 /* =========================================================
    FOOTER LEFT
 ========================================================= */
 
-.footer-left h2 {
-  margin:
-    0
-    0
-    25px;
-
-  font-size: 42px;
-
-  font-weight: 700;
-
-  color: white;
-}
 
 
-.footer-left h2 span {
-  color: #73c5e6;
-}
 
 
-.footer-left p {
-  width: 400px;
-
-  max-width: 100%;
-
-  margin:
-    0
-    0
-    25px;
-
-  font-size: 17px;
-
-  line-height: 1.7;
-
-  color: #d8e7ee;
-}
 
 
 /* =========================================================
@@ -838,18 +774,6 @@ body {
    FOOTER RIGHT
 ========================================================= */
 
-.footer-right h2 {
-  margin:
-    5px
-    0
-    30px;
-
-  font-size: 34px;
-
-  font-weight: 700;
-
-  color: white;
-}
 
 
 /* =========================================================
@@ -911,13 +835,6 @@ body {
   }
 
 
-  .footer-content {
-    column-gap: 50px;
-
-    padding:
-      60px
-      30px;
-  }
 
 }
 
@@ -1021,30 +938,12 @@ body {
   }
 
 
-  .footer-content {
-    grid-template-columns: 1fr;
-
-    row-gap: 50px;
-
-    padding:
-      50px
-      25px;
-  }
 
 
-  .footer-left h2 {
-    font-size: 34px;
-  }
 
 
-  .footer-right h2 {
-    font-size: 30px;
-  }
 
 
-  .footer-left p {
-    width: 100%;
-  }
 
 }
 
@@ -1080,11 +979,6 @@ body {
   }
 
 
-  .footer-content {
-    padding:
-      40px
-      20px;
-  }
 
 }
 /* =========================================================

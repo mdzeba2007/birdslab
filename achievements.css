@@ -222,73 +222,15 @@ body {
    FOOTER
 ========================================================= */
 
-.footer {
-    width: 100%;
 
-    min-height: 400px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #3a4155,
-            #657cda
-        );
-
-    color: white;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    padding: 70px 20px;
-}
-
-.footer-content {
-    width: 100%;
-
-    max-width: 100%;
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 60px;
-
-    align-items: start;
-
-    padding: 0 40px;
-}
 
 
 /* =========================================================
    FOOTER LEFT
 ========================================================= */
 
-.footer-left h2 {
-    margin: 0 0 20px;
 
-    font-size: 42px;
 
-    color: white;
-}
-
-.footer-left h2 span {
-    color: #00d9ff;
-}
-
-.footer-left p {
-    max-width: 400px;
-
-    margin: 0 0 20px;
-
-    font-size: 17px;
-
-    line-height: 1.7;
-
-    color: white;
-}
 
 
 /* =========================================================
@@ -358,13 +300,6 @@ body {
    FOOTER RIGHT
 ========================================================= */
 
-.footer-right h2 {
-    margin: 0 0 30px;
-
-    font-size: 34px;
-
-    color: white;
-}
 
 .contact {
     display: flex;

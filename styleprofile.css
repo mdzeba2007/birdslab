@@ -470,54 +470,10 @@ header p {
 }
 
 /* ---------- FOOTER ---------- */
-.footer {
-    width: 100%;
-    min-height: 350px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-    padding: 60px 24px;
 
-    background: linear-gradient(
-        135deg,
-        #3a4155,
-        #657cda
-    );
 
-    color: #ffffff;
-}
-
-.footer-content {
-    width: 100%;
-    max-width: 100%;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 70px;
-    align-items: start;
-    padding: 0 40px;
-}
-
-.footer-left h2 {
-    margin-bottom: 18px;
-    color: #ffffff;
-    font-size: 38px;
-}
-
-.footer-left h2 span {
-    color: #00d9ff;
-}
-
-.footer-left p {
-    max-width: 420px;
-    margin-bottom: 18px;
-    color: #ffffff;
-    font-size: 16px;
-    line-height: 1.7;
-}
 
 .git-link {
     display: inline-block;
@@ -548,11 +504,6 @@ header p {
     text-decoration: none;
 }
 
-.footer-right h2 {
-    margin-bottom: 25px;
-    color: #ffffff;
-    font-size: 30px;
-}
 
 .contact {
     display: flex;
@@ -772,9 +723,6 @@ header p {
         margin: 0 auto;
     }
 
-    .footer-content {
-        gap: 40px;
-    }
 }
 
 /* ---------- RESPONSIVE: TABLETS ---------- */
@@ -830,10 +778,6 @@ header p {
         font-size: 32px;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
 
     .person-card {
         gap: 18px;
@@ -893,13 +837,7 @@ header p {
         font-size: 25px;
     }
 
-    .footer {
-        padding: 42px 18px;
-    }
 
-    .footer-left h2 {
-        font-size: 32px;
-    }
 
     .person-card {
         flex-direction: column;

@@ -938,81 +938,20 @@ main button:hover {
    FOOTER
 ========================================================= */
 
-.footer {
-    width: 100%;
-
-    min-height: 400px;
-
-    background: linear-gradient(
-        135deg,
-        #123d5a,
-        #092a43
-    );
-
-    color: white;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 70px 20px;
-}
 
 
 /* =========================================================
    FOOTER CONTAINER
 ========================================================= */
 
-.footer-content {
-    width: 100%;
-
-    max-width: 100%;
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    column-gap: 60px;
-
-    align-items: start;
-
-    padding: 0 40px;
-}
 
 
 /* =========================================================
    FOOTER LEFT
 ========================================================= */
 
-.footer-left h2 {
-    margin: 0 0 25px;
 
-    font-size: 42px;
 
-    font-weight: 700;
-
-    color: white;
-}
-
-.footer-left h2 span {
-    color: #73c5e6;
-}
-
-.footer-left p {
-    width: 100%;
-
-    max-width: 400px;
-
-    margin: 0 0 25px;
-
-    font-size: 17px;
-
-    line-height: 1.7;
-
-    color: #d8e7ee;
-}
 
 
 /* =========================================================
@@ -1087,15 +1026,6 @@ main button:hover {
    FOOTER RIGHT
 ========================================================= */
 
-.footer-right h2 {
-    margin: 5px 0 30px;
-
-    font-size: 34px;
-
-    font-weight: 700;
-
-    color: white;
-}
 
 
 /* =========================================================
@@ -1222,19 +1152,8 @@ main button:hover {
         justify-content: center;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr;
 
-        row-gap: 50px;
-    }
 
-    .footer-left h2 {
-        font-size: 34px;
-    }
-
-    .footer-right h2 {
-        font-size: 30px;
-    }
 }
 
 

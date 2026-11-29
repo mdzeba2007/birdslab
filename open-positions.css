@@ -756,50 +756,10 @@ body {
    FOOTER (MATCHING BIRDLAb SITE-WIDE THEME)
 ========================================================= */
 
-.footer {
-    width: 100%;
-    max-width: 100%;
-    background: linear-gradient(
-        135deg,
-        #123d5a,
-        #092a43
-    );
-    color: white;
-    display: block;
-    padding: 65px 25px;
-    margin-top: 50px;
-    clear: both;
-}
 
-.footer-content {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 60px;
-    align-items: start;
-    padding: 0 40px;
-}
 
-.footer-left h2 {
-    margin: 0 0 20px;
-    font-size: 38px;
-    font-weight: 700;
-    color: white;
-}
 
-.footer-left h2 span {
-    color: #73c5e6;
-}
 
-.footer-left p {
-    max-width: 420px;
-    margin: 0 0 22px;
-    font-size: 16px;
-    line-height: 1.7;
-    color: #d8e7ee;
-}
 
 .git-link {
     display: inline-block;
@@ -842,12 +802,6 @@ body {
     transform: translateY(-3px);
 }
 
-.footer-right h2 {
-    margin: 0 0 24px;
-    font-size: 30px;
-    font-weight: 700;
-    color: white;
-}
 
 .contact {
     display: flex;
@@ -881,9 +835,6 @@ body {
         padding-top: 150px;
     }
 
-    .footer-content {
-        column-gap: 40px;
-    }
 }
 
 /* Tablets & Small Laptops */
@@ -892,10 +843,6 @@ body {
         padding: 28px 24px;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr;
-        row-gap: 45px;
-    }
 }
 
 /* Mobile Screens */
@@ -975,15 +922,6 @@ body {
         justify-content: center;
     }
 
-    .footer {
-        padding: 45px 18px;
-    }
 
-    .footer-left h2 {
-        font-size: 30px;
-    }
 
-    .footer-right h2 {
-        font-size: 26px;
-    }
 }
