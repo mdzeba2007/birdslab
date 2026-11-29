@@ -691,43 +691,7 @@ html, body {
 
 
 
-.social-links {
-  display: flex;
-  gap: 20px;
-}
 
-.social {
-  width: 55px;
-  height: 55px;
-  border: 1px solid white;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  text-decoration: none;
-  font-size: 22px;
-}
-
-
-.contact {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 22px;
-}
-
-.contact span {
-  width: 30px;
-  font-size: 22px;
-}
-
-.contact p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
-  color: white;
-}
 
 /* Responsive */
 @media (max-width: 900px) {

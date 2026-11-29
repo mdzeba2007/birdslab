@@ -301,31 +301,7 @@ body {
 ========================================================= */
 
 
-.contact {
-    display: flex;
 
-    align-items: flex-start;
-
-    gap: 15px;
-
-    margin-bottom: 22px;
-}
-
-.contact span {
-    width: 30px;
-
-    font-size: 22px;
-}
-
-.contact p {
-    margin: 0;
-
-    font-size: 17px;
-
-    line-height: 1.5;
-
-    color: white;
-}
 /* =========================================================
    MAIN PAGE LAYOUT
 ========================================================= */

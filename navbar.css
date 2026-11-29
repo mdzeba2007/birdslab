@@ -261,6 +261,8 @@ html body .site-header .brand-text {
     margin-top: 0;
     clear: none;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
 }
 
 .footer-content {
@@ -272,7 +274,8 @@ html body .site-header .brand-text {
     grid-template-columns: 1fr 1fr;
     gap: 60px;
     align-items: start;
-    padding: 0 40px;
+    padding: 0 120px;
+    box-sizing: border-box;
 }
 
 .footer-left {
@@ -366,6 +369,7 @@ html body .site-header .brand-text {
 @media (max-width: 900px) {
     .footer-content {
         gap: 50px;
+        padding: 0 60px;
     }
 }
 
@@ -380,6 +384,7 @@ html body .site-header .brand-text {
         max-width: 100%;
         grid-template-columns: 1fr;
         gap: 50px;
+        padding: 0 20px;
     }
 
     .footer-left h2 {
