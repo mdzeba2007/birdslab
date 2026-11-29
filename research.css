@@ -18,8 +18,8 @@ body {
     color: #172033;
     line-height: 1.6;
 
-    /* Space for the fixed right navbar */
-    padding-right: 15%;
+    /* Space for the fixed right navbar — removed for responsive */
+    padding-right: 0;
 }
 
 

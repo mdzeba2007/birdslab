@@ -1,0 +1,898 @@
+/* =========================================================
+   BIRD LAB — MASTER RESPONSIVE OVERRIDES
+   
+   This file ensures consistent, full-width responsive
+   behavior across ALL screen sizes: mobile, tablet,
+   laptop, and large desktop monitors.
+   
+   Include this AFTER all other CSS files.
+========================================================= */
+
+/* ---------- BASE: Ensure full-width on all screens ---------- */
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding-right: 0 !important;
+}
+
+
+/* ==========================================================
+   LARGE DESKTOP (1600px+)
+   
+   On big monitors the content should stretch to fill,
+   not sit in a narrow column.
+========================================================== */
+
+@media (min-width: 1600px) {
+
+    /* Containers */
+    .container {
+        max-width: 1500px !important;
+        width: 92% !important;
+        margin: 0 auto !important;
+    }
+
+    .main-content,
+    .member-content {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .members-section,
+    .people-section {
+        max-width: 1700px !important;
+    }
+
+    /* Research grids */
+    .research-grid {
+        max-width: 1700px !important;
+    }
+
+    /* Publications grid */
+    .publications-grid {
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)) !important;
+        max-width: 1700px !important;
+        margin: 0 auto !important;
+    }
+
+    /* Courses / Lectures */
+    .courses-grid {
+        max-width: 1100px !important;
+    }
+
+    /* Footer full width */
+    .footer {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .footer-content {
+        max-width: 1200px !important;
+        width: 90% !important;
+    }
+}
+
+
+/* ==========================================================
+   DESKTOP (1200px - 1599px)
+   
+   Standard desktop — content fills nicely.
+========================================================== */
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+
+    .container {
+        max-width: 1400px !important;
+        width: 92% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Navbar stays comfortably next to logo */
+    html body .page-layout .navbar,
+    html body .navbar,
+    body.home-page .navbar {
+        left: 260px !important;
+        right: 20px !important;
+        flex-wrap: nowrap !important;
+    }
+}
+
+
+/* ==========================================================
+   SMALL LAPTOP / LARGE TABLET (1000px - 1199px)
+========================================================== */
+
+@media (max-width: 1199px) {
+
+    .container {
+        width: 94% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Navbar adjusts for logo */
+    html body .page-layout .navbar,
+    html body .navbar {
+        left: 200px !important;
+        right: 12px !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
+        font-size: 12px !important;
+        padding: 7px 8px !important;
+    }
+
+    /* Home page navbar */
+    body.home-page .navbar {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    body.home-page .navbar .nav-button {
+        font-size: 12px !important;
+    }
+
+    /* Research page grid */
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* About section */
+    .about-container {
+        gap: 60px !important;
+    }
+
+    /* Footer */
+    .footer-content {
+        gap: 50px !important;
+    }
+}
+
+
+/* ==========================================================
+   TABLET (768px - 999px)
+========================================================== */
+
+@media (max-width: 999px) {
+
+    body {
+        padding-right: 0 !important;
+    }
+
+    .container {
+        width: 95% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Navbar — squeeze beside smaller logo */
+    html body .page-layout .navbar,
+    html body .navbar {
+        left: 160px !important;
+        right: 10px !important;
+        padding: 7px 8px !important;
+        gap: 5px !important;
+        flex-wrap: wrap !important;
+    }
+
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
+        font-size: 11px !important;
+        padding: 6px 7px !important;
+        flex: 0 1 auto !important;
+    }
+
+    /* Home page navbar */
+    body.home-page .navbar {
+        right: 10px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    body.home-page .navbar .nav-button {
+        font-size: 11px !important;
+        padding: 5px 8px !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* Main content */
+    .main-content,
+    .member-content {
+        padding: 110px 20px 25px !important;
+    }
+
+    /* Profile featured */
+    .featured-profile {
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr) !important;
+        gap: 20px !important;
+        padding: 22px !important;
+    }
+
+    /* Members grid single column */
+    :is(
+        #postDoctoralMembers,
+        #phdMembers,
+        #projectStaffMembers,
+        #masterMembers,
+        #bachelorMembers,
+        #otherMembers
+    ) {
+        grid-template-columns: 1fr !important;
+    }
+
+    .people-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Research grid */
+    .research-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* About */
+    .about-container {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+
+    /* Values */
+    .values-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Home hero */
+    main {
+        padding-right: 20px !important;
+    }
+
+    /* Focus box */
+    .focus-box {
+        flex-direction: column !important;
+        padding: 35px 25px !important;
+    }
+
+    /* Footer */
+    .footer-content {
+        gap: 40px !important;
+    }
+
+    /* Publications grid */
+    .publications-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Collaboration carousel */
+    .carousel-track {
+        padding: 0 20px !important;
+    }
+
+    .card {
+        width: 260px !important;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE (max-width: 767px)
+   
+   This is the main mobile breakpoint. Navbar drops
+   below the logo, everything goes single-column.
+========================================================== */
+
+@media (max-width: 767px) {
+
+    body {
+        padding: 0 !important;
+    }
+
+    /* ----- LOGO shrink ----- */
+    html body .site-header .brand {
+        padding: 6px 10px !important;
+    }
+
+    html body .site-header .brand-logo,
+    html body .site-header .iitj-logo {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+    }
+
+    html body .site-header .brand-text {
+        font-size: 22px !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* ----- NAVBAR mobile: drop below logo ----- */
+    html body .page-layout .navbar,
+    html body .navbar {
+        position: fixed !important;
+        top: 60px !important;
+        left: 8px !important;
+        right: 8px !important;
+        padding: 8px !important;
+        gap: 5px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        border-radius: 12px !important;
+    }
+
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
+        font-size: 11px !important;
+        padding: 6px 8px !important;
+        flex: 0 1 auto !important;
+    }
+
+    /* Home page navbar */
+    body.home-page .navbar {
+        position: absolute !important;
+        top: auto !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 20px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border-radius: 12px !important;
+        padding: 10px !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    body.home-page .navbar .nav-button {
+        font-size: 11px !important;
+        padding: 5px 8px !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    /* ----- MAIN CONTENT ----- */
+    .main-content,
+    .member-content {
+        padding: 125px 12px 20px !important;
+    }
+
+    .container {
+        width: 96% !important;
+        margin: 0 auto !important;
+    }
+
+    /* ----- PROFILE ----- */
+    .featured-profile {
+        grid-template-columns: 1fr !important;
+        padding: 18px !important;
+        gap: 16px !important;
+    }
+
+    .profile-image-container {
+        height: 300px !important;
+    }
+
+    .profile-heading h2 {
+        font-size: 26px !important;
+    }
+
+    .profile-role {
+        font-size: 18px !important;
+    }
+
+    /* Member cards */
+    :is(
+        #postDoctoralMembers,
+        #phdMembers,
+        #projectStaffMembers,
+        #masterMembers,
+        #bachelorMembers,
+        #otherMembers
+    ) .member-card-inner {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ----- PEOPLE CARDS ----- */
+    .person-card {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .person-image {
+        width: 100% !important;
+    }
+
+    .person-image img {
+        height: 260px !important;
+        width: 100% !important;
+    }
+
+    /* ----- HERO (home page) ----- */
+    .hero {
+        min-height: 100vh !important;
+    }
+
+    .hero main,
+    .hero > main {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        padding-top: 100px !important;
+    }
+
+    main h2 {
+        font-size: clamp(32px, 8vw, 50px) !important;
+    }
+
+    .description {
+        font-size: 15px !important;
+    }
+
+    /* ----- WELCOME SECTION ----- */
+    .welcome-section {
+        padding: 60px 20px !important;
+    }
+
+    .welcome-content h1 {
+        font-size: clamp(32px, 8vw, 50px) !important;
+    }
+
+    /* ----- ABOUT SECTION ----- */
+    .about-section {
+        padding: 60px 20px !important;
+    }
+
+    .about-heading h1 {
+        font-size: clamp(36px, 8vw, 55px) !important;
+    }
+
+    /* ----- RESEARCH SECTION (home page) ----- */
+    .research-section {
+        padding: 50px 15px 70px !important;
+    }
+
+    .heading h1 {
+        font-size: clamp(32px, 8vw, 45px) !important;
+    }
+
+    .main-image {
+        height: 400px !important;
+        border-radius: 18px !important;
+    }
+
+    .main-image img {
+        border-radius: 18px !important;
+    }
+
+    .image-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    .image-row div {
+        height: 220px !important;
+    }
+
+    .gallery {
+        padding: 15px !important;
+    }
+
+    .gallery > div {
+        height: 200px !important;
+    }
+
+    .side-card {
+        height: auto !important;
+        min-height: 180px !important;
+        padding: 22px !important;
+    }
+
+    .side-card h2 {
+        font-size: 24px !important;
+    }
+
+    /* ----- RESEARCH PAGE ----- */
+    .header {
+        padding: 100px 15px 30px !important;
+    }
+
+    .header h1 {
+        font-size: 32px !important;
+    }
+
+    .research-card {
+        min-height: auto !important;
+    }
+
+    .focus-box {
+        flex-direction: column !important;
+        padding: 25px 18px !important;
+    }
+
+    .focus-content h2 {
+        font-size: 26px !important;
+    }
+
+    .focus-visual {
+        width: 180px !important;
+        height: 180px !important;
+    }
+
+    .focus-circle {
+        width: 150px !important;
+        height: 150px !important;
+    }
+
+    .focus-inner {
+        width: 95px !important;
+        height: 95px !important;
+        font-size: 40px !important;
+    }
+
+    /* ----- PUBLICATIONS ----- */
+    .publications-section {
+        padding: 120px 15px 60px !important;
+    }
+
+    .section-title {
+        font-size: 2rem !important;
+    }
+
+    .scholar-overview-bar {
+        padding: 18px 16px !important;
+    }
+
+    .publications-metrics-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .pub-metric-card {
+        border-right: none !important;
+        padding: 0 !important;
+    }
+
+    .publications-controls {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .search-container {
+        max-width: none !important;
+    }
+
+    .publications-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    .publication-card {
+        padding: 20px !important;
+    }
+
+    /* ----- LECTURES ----- */
+    .courses-grid {
+        width: 100% !important;
+        padding: 0 10px 40px !important;
+        gap: 18px !important;
+    }
+
+    .card {
+        padding: 1.25rem !important;
+        min-height: auto !important;
+    }
+
+    .card-header {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .course-meta {
+        text-align: left !important;
+    }
+
+    .course-title {
+        font-size: 1.4rem !important;
+    }
+
+    .details-list {
+        flex-direction: column !important;
+        gap: 0.6rem !important;
+    }
+
+    .card-buttons {
+        flex-direction: column !important;
+    }
+
+    .btn {
+        width: 100% !important;
+    }
+
+    /* Filters */
+    .filters-container {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .filter-group {
+        width: 90% !important;
+    }
+
+    .filter-group select {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* ----- COLLABORATION CAROUSEL ----- */
+    .carousel-track {
+        padding: 0 15px !important;
+        gap: 15px !important;
+    }
+
+    .carousel-track .card {
+        width: 240px !important;
+        height: 350px !important;
+    }
+
+    /* ----- OPEN POSITIONS ----- */
+    .card {
+        padding: 22px 18px !important;
+    }
+
+    .card-title {
+        font-size: 22px !important;
+    }
+
+    .poster-wrapper {
+        max-height: 350px !important;
+    }
+
+    /* ----- JOIN SECTION ----- */
+    .join-section {
+        padding: 28px 16px !important;
+    }
+
+    .join-section h2 {
+        font-size: 24px !important;
+    }
+
+    /* ----- ADMIN ACCESS ----- */
+    .admin-access {
+        padding: 20px 12px !important;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+        width: 100% !important;
+        padding: 45px 18px !important;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        column-gap: 0 !important;
+    }
+
+    .footer-left h2 {
+        font-size: 30px !important;
+        margin: 0 0 15px !important;
+    }
+
+    .footer-left p {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 15px !important;
+        font-size: 15px !important;
+    }
+
+    .footer-right h2 {
+        font-size: 26px !important;
+        margin: 0 0 20px !important;
+    }
+
+    .social {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 18px !important;
+    }
+}
+
+
+/* ==========================================================
+   VERY SMALL MOBILE (max-width: 480px)
+========================================================== */
+
+@media (max-width: 480px) {
+
+    /* Even smaller nav buttons */
+    html body .page-layout .navbar .nav-button,
+    html body .navbar .nav-button {
+        font-size: 10px !important;
+        padding: 5px 6px !important;
+    }
+
+    body.home-page .navbar .nav-button {
+        font-size: 10px !important;
+        padding: 4px 6px !important;
+    }
+
+    /* Profile */
+    .profile-heading h2 {
+        font-size: 22px !important;
+    }
+
+    .profile-role {
+        font-size: 16px !important;
+    }
+
+    .profile-image-container {
+        height: 250px !important;
+    }
+
+    .profile-buttons {
+        flex-direction: column !important;
+    }
+
+    /* Section titles */
+    .section-title {
+        font-size: 1.6rem !important;
+    }
+
+    .other-members-title {
+        font-size: 22px !important;
+    }
+
+    .member-content header h1,
+    header h1 {
+        font-size: 26px !important;
+    }
+
+    /* Hero */
+    main h2 {
+        font-size: clamp(28px, 9vw, 42px) !important;
+    }
+
+    /* Value cards */
+    .value-card {
+        padding: 30px 22px !important;
+        min-height: auto !important;
+    }
+
+    .value-card h2 {
+        font-size: 24px !important;
+    }
+
+    /* Info cards */
+    .info-card {
+        padding: 22px !important;
+    }
+
+    .info-card h2 {
+        font-size: 24px !important;
+    }
+
+    /* Open positions */
+    .card-title {
+        font-size: 20px !important;
+    }
+
+    .poster-slider-arrow {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 14px !important;
+    }
+
+    /* Footer compact */
+    .footer-left h2 {
+        font-size: 26px !important;
+    }
+
+    .footer-right h2 {
+        font-size: 24px !important;
+    }
+
+    .contact p {
+        font-size: 14px !important;
+    }
+}
+
+
+/* ==========================================================
+   CALENDAR PAGE RESPONSIVE
+========================================================== */
+
+@media (max-width: 767px) {
+    .calendar-container {
+        padding: 10px !important;
+        overflow-x: auto !important;
+    }
+
+    .calendar-container table {
+        font-size: 12px !important;
+    }
+}
+
+
+/* ==========================================================
+   EVENTS PAGE RESPONSIVE
+========================================================== */
+
+@media (max-width: 999px) {
+    .events-page {
+        padding: 70px 25px 50px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .events-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .event-card {
+        padding: 18px !important;
+    }
+
+    .events-page {
+        padding: 70px 15px 40px !important;
+    }
+}
+
+
+/* ==========================================================
+   FACILITIES PAGE RESPONSIVE
+========================================================== */
+
+@media (max-width: 767px) {
+    .equipment-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .equipment-card {
+        padding: 18px !important;
+    }
+}
+
+
+/* ==========================================================
+   ACHIEVEMENTS PAGE RESPONSIVE
+========================================================== */
+
+@media (max-width: 767px) {
+    .achievements-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .achievement-card {
+        padding: 18px !important;
+    }
+}
+
+
+/* ==========================================================
+   PRINT-FRIENDLY (optional)
+========================================================== */
+
+@media print {
+    .navbar,
+    .site-header {
+        display: none !important;
+    }
+
+    body {
+        padding: 0 !important;
+    }
+
+    .main-content,
+    .member-content {
+        padding: 20px !important;
+    }
+}

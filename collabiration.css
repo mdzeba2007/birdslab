@@ -301,9 +301,10 @@ body {
   background: linear-gradient(135deg, #123d5a, #092a43);
 
   width: 100%;
+  max-width: 1200px;
 
   box-sizing: border-box;
-
+  padding: 60px 30px;
 
   margin: 0 auto;
 
@@ -311,7 +312,7 @@ body {
 
   grid-template-columns: 1fr 1fr;
 
-  column-gap: 100px;
+  column-gap: 80px;
 
   align-items: start;
 }
@@ -322,11 +323,11 @@ body {
 ========================================================= */
 
 .footer-left {
-    padding-left: 35px;
+    padding-left: 0;
 }
 
 .footer-left h2 {
-    margin: 0 90px 30px;
+    margin: 0 0 30px;
     font-size: 42px;
     font-weight: 700;
     color: white;
@@ -337,9 +338,9 @@ body {
 }
 
 .footer-left p {
-    width: 400px;
-    max-width: 100%;
-    margin: 0 70px 25px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 0 25px;
     font-size: 17px;
     line-height: 1.7;
     color: #d8e7ee;
@@ -352,7 +353,7 @@ body {
 .git-link {
   display: inline-block;
 
-  margin: 0 50px 30px;
+  margin: 0 0 30px;
 
   color: #52d4fa;
 

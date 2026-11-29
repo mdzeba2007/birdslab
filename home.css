@@ -20,7 +20,8 @@ body {
     background-position: center;
 }
 .hero-image{
-    width:550px;
+    width: 100%;
+    max-width: 550px;
     height:auto;
     display: flex;
 justify-content: flex-start;
@@ -39,8 +40,8 @@ width: 100%;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    margin:100px
-    top=0;
+    margin:100px;
+    top: 0;
 }
 .middle{
     padding:0;

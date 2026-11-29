@@ -999,9 +999,9 @@ main button:hover {
 }
 
 .footer-left p {
-    width: 400px;
+    width: 100%;
 
-    max-width: 100%;
+    max-width: 400px;
 
     margin: 0 0 25px;
 
