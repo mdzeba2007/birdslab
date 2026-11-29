@@ -1,0 +1,151 @@
+/* ================= FOOTER ================= */
+
+.footer {
+    width: 100%;
+    max-width: none;
+    min-height: 400px;
+    background: linear-gradient(135deg, #3a4155, #657cda);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+    margin-top: 0;
+    clear: none;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    background: transparent;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    padding: 0 120px;
+    box-sizing: border-box;
+}
+
+.footer-left {
+    padding: 0;
+}
+
+.footer-left h2 {
+    margin: 0 0 20px;
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+}
+
+.footer-left h2 span {
+    color: #00d9ff;
+}
+
+.footer-left p {
+    width: auto;
+    max-width: 400px;
+    margin: 0 0 20px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: white;
+}
+
+.git-link {
+    display: inline-block;
+    margin: 0 0 25px;
+    color: #00d9ff;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.git-link:hover {
+    color: white;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social {
+    width: 55px;
+    height: 55px;
+    border: 1px solid white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.3s ease;
+}
+
+.social:hover {
+    background: white;
+    color: #3a4155;
+    transform: translateY(-4px);
+}
+
+.footer-right h2 {
+    margin: 0 0 30px;
+    font-size: 34px;
+    font-weight: 700;
+    color: white;
+}
+
+.contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.contact span {
+    width: 30px;
+    font-size: 22px;
+    text-align: initial;
+}
+
+.contact p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .footer-content {
+        gap: 50px;
+        padding: 0 60px;
+    }
+}
+
+@media (max-width: 650px) {
+    .footer {
+        min-height: auto;
+        padding: 55px 20px;
+    }
+    .footer-content {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 0 20px;
+    }
+    .footer-left h2 {
+        font-size: 36px;
+    }
+    .footer-right h2 {
+        font-size: 30px;
+    }
+    .social {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+    }
+}
